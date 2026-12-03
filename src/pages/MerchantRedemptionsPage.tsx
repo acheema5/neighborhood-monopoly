@@ -2,11 +2,14 @@ import { useParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
 import { MerchantBackLink } from "../components/MerchantBackLink";
+import { toast } from "../components/toast";
+import { redemptionCode } from "../data/redemptionCode";
 
 export function MerchantRedemptionsPage() {
   const { businessId } = useParams();
   const business = useBusiness(businessId);
   const confirmRedemption = useAppStore((s) => s.confirmRedemption);
+  const reward = useAppStore((s) => (business ? s.getEffectiveReward(business.id) : undefined));
   const isPending = useAppStore((s) =>
     business ? s.pendingRedemptionBusinessIds.includes(business.id) : false,
   );
@@ -29,10 +32,17 @@ export function MerchantRedemptionsPage() {
         {isPending && (
           <li className="merchant-page__redemption">
             <div>
-              <strong>Reward requested: "{business.reward.title}"</strong>
-              <span>Awaiting your confirmation</span>
+              <span className="merchant-page__code">{redemptionCode(business.id)}</span>
+              <strong>{reward?.title ?? business.reward.title}</strong>
+              <span>Match the code on the resident's phone</span>
             </div>
-            <button type="button" onClick={() => confirmRedemption(business!.id)}>
+            <button
+              type="button"
+              onClick={() => {
+                confirmRedemption(business!.id);
+                toast("Redemption confirmed");
+              }}
+            >
               Confirm redemption
             </button>
           </li>
@@ -40,7 +50,8 @@ export function MerchantRedemptionsPage() {
         {isRedeemed && (
           <li className="merchant-page__redemption">
             <div>
-              <strong>Reward confirmed: "{business.reward.title}"</strong>
+              <span className="merchant-page__code">{redemptionCode(business.id)}</span>
+              <strong>{reward?.title ?? business.reward.title}</strong>
             </div>
             <span className="status-pill status-pill--collected">Confirmed</span>
           </li>

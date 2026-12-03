@@ -1,0 +1,14 @@
+{
+  "name": "Neighborhood Monopoly",
+  "short_name": "Monopoly NYC",
+  "description": "Collect your city, one local spot at a time.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11261c",
+  "theme_color": "#11261c",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

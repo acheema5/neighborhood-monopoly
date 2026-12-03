@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { Outlet, Route, Routes, useParams } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { MerchantShell } from "./components/MerchantShell";
+import { DeviceFrame } from "./components/DeviceFrame";
 import { HomePage } from "./pages/HomePage";
 import { ResidentNeighborhoodPage } from "./pages/ResidentNeighborhoodPage";
 import { ExplorePage } from "./pages/ExplorePage";
@@ -35,41 +36,43 @@ const MerchantReportsRoute = keyedByBusinessId(MerchantReportsPage);
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/resident" element={<ResidentNeighborhoodPage />} />
+    <DeviceFrame>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/resident" element={<ResidentNeighborhoodPage />} />
 
-      <Route
-        element={
-          <AppShell>
-            <Outlet />
-          </AppShell>
-        }
-      >
-        <Route path="/app" element={<ExplorePage />} />
-        <Route path="/app/business/:businessId" element={<BusinessDetailPage />} />
-        <Route path="/app/collection" element={<CollectionPage />} />
-        <Route path="/app/events" element={<EventsPage />} />
-        <Route path="/app/profile" element={<ProfilePage />} />
-      </Route>
+        <Route
+          element={
+            <AppShell>
+              <Outlet />
+            </AppShell>
+          }
+        >
+          <Route path="/app" element={<ExplorePage />} />
+          <Route path="/app/business/:businessId" element={<BusinessDetailPage />} />
+          <Route path="/app/collection" element={<CollectionPage />} />
+          <Route path="/app/events" element={<EventsPage />} />
+          <Route path="/app/profile" element={<ProfilePage />} />
+        </Route>
 
-      <Route
-        element={
-          <MerchantShell>
-            <Outlet />
-          </MerchantShell>
-        }
-      >
-        <Route path="/merchant" element={<MerchantNeighborhoodPage />} />
-        <Route path="/merchant/claim" element={<MerchantClaimPage />} />
-        <Route path="/merchant/:businessId" element={<MerchantOverviewRoute />} />
-        <Route path="/merchant/:businessId/profile" element={<MerchantProfileRoute />} />
-        <Route path="/merchant/:businessId/menu" element={<MerchantMenuRoute />} />
-        <Route path="/merchant/:businessId/offers" element={<MerchantOffersRoute />} />
-        <Route path="/merchant/:businessId/redemptions" element={<MerchantRedemptionsRoute />} />
-        <Route path="/merchant/:businessId/reports" element={<MerchantReportsRoute />} />
-      </Route>
-    </Routes>
+        <Route
+          element={
+            <MerchantShell>
+              <Outlet />
+            </MerchantShell>
+          }
+        >
+          <Route path="/merchant" element={<MerchantNeighborhoodPage />} />
+          <Route path="/merchant/claim" element={<MerchantClaimPage />} />
+          <Route path="/merchant/:businessId" element={<MerchantOverviewRoute />} />
+          <Route path="/merchant/:businessId/profile" element={<MerchantProfileRoute />} />
+          <Route path="/merchant/:businessId/menu" element={<MerchantMenuRoute />} />
+          <Route path="/merchant/:businessId/offers" element={<MerchantOffersRoute />} />
+          <Route path="/merchant/:businessId/redemptions" element={<MerchantRedemptionsRoute />} />
+          <Route path="/merchant/:businessId/reports" element={<MerchantReportsRoute />} />
+        </Route>
+      </Routes>
+    </DeviceFrame>
   );
 }
 

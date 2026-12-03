@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { businesses } from "../data/businesses";
-import { neighborhood } from "../data/neighborhood";
+import { useBusinesses, useNeighborhoodProgress, useSelectedNeighborhood } from "../hooks/useBusinesses";
+import { neighborhoods } from "../data/neighborhoods";
 import { playerSeed } from "../data/player";
 import { useAppStore } from "../store/useAppStore";
 import { ProgressBar } from "../components/ProgressBar";
 import { ConfirmModal } from "../components/ConfirmModal";
-import { ChevronRightIcon, UserIcon, StorefrontIcon, CheckIcon } from "../components/icons";
+import { toast } from "../components/toast";
+import { levelFor, timeAgo } from "../data/levels";
+import { ChevronRightIcon, StorefrontIcon, CheckIcon, StarIcon } from "../components/icons";
+import { BusinessLogo } from "../components/BusinessLogo";
 
 export function ProfilePage() {
   const navigate = useNavigate();
@@ -18,47 +21,100 @@ export function ProfilePage() {
   const pilotFeedback = useAppStore((s) => s.pilotFeedback);
   const setPilotFeedback = useAppStore((s) => s.setPilotFeedback);
   const resetDemo = useAppStore((s) => s.resetDemo);
+  const getEffectiveReward = useAppStore((s) => s.getEffectiveReward);
+  const businesses = useBusinesses();
+  const neighborhood = useSelectedNeighborhood();
+  const setSelectedNeighborhood = useAppStore((s) => s.setSelectedNeighborhood);
+  const { byNeighborhood, nyc } = useNeighborhoodProgress();
+  // Neighborhoods with progress, plus the current one, most complete first.
+  const myNeighborhoods = neighborhoods
+    .filter((n) => n.id === neighborhood.id || (byNeighborhood[n.id]?.collected ?? 0) > 0)
+    .sort((a, b) => (byNeighborhood[b.id]?.collected ?? 0) - (byNeighborhood[a.id]?.collected ?? 0));
 
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   const recentVisits = [...visitLog]
     .sort((a, b) => b.timestamp - a.timestamp)
     .slice(0, 4)
-    .map((v) => businesses.find((b) => b.id === v.businessId))
-    .filter((b): b is (typeof businesses)[number] => !!b);
+    .map((v) => ({ visit: v, business: businesses.find((b) => b.id === v.businessId) }))
+    .filter((r): r is { visit: (typeof visitLog)[number]; business: (typeof businesses)[number] } => !!r.business);
+  const level = levelFor(collectedBusinessIds.length);
+  const hoodsVisited = neighborhoods.filter((n) => (byNeighborhood[n.id]?.collected ?? 0) > 0).length;
+
+  function answerFeedback(answer: Parameters<typeof setPilotFeedback>[0]) {
+    setPilotFeedback(answer);
+    toast("Thanks for the feedback");
+  }
 
   return (
     <div className="profile-page">
-      <div className="profile-page__identity">
-        <span className="profile-page__avatar">
-          <UserIcon />
-        </span>
-        <div>
-          <h1>{playerSeed.name}</h1>
-          <p>Level {playerSeed.level} Explorer · {playerSeed.streakDays} day streak</p>
+      <div className="member-card">
+        <div className="member-card__top">
+          <span className="member-card__avatar">{playerSeed.name.charAt(0)}</span>
+          <div>
+            <h1 className="member-card__name">{playerSeed.name}</h1>
+            <span className="member-card__level">
+              <StarIcon /> Level {level.number} · {level.title}
+            </span>
+          </div>
+        </div>
+        <div className="member-card__progress">
+          <span style={{ width: `${Math.max(level.progress * 100, 4)}%` }} />
+        </div>
+        <p className="member-card__next">
+          {level.next
+            ? `${level.next.min - collectedBusinessIds.length} more ${level.next.min - collectedBusinessIds.length === 1 ? "property" : "properties"} to ${level.next.title}`
+            : "Top level reached"}
+          {" · "}
+          {hoodsVisited} of {neighborhoods.length} neighborhoods
+        </p>
+        <div className="member-card__stats">
+          <div>
+            <strong>{collectedBusinessIds.length}</strong>
+            <span>Properties</span>
+          </div>
+          <div>
+            <strong>{pointsBalance.toLocaleString()}</strong>
+            <span>Points</span>
+          </div>
+          <div>
+            <strong>{earnedBadgeIds.length}</strong>
+            <span>Badges</span>
+          </div>
         </div>
       </div>
 
-      <div className="stat-row">
-        <div className="stat-row__item">
-          <strong>{collectedBusinessIds.length}</strong>
-          <span>Properties</span>
-        </div>
-        <div className="stat-row__item">
-          <strong>{pointsBalance}</strong>
-          <span>Points</span>
-        </div>
-        <div className="stat-row__item">
-          <strong>{earnedBadgeIds.length}</strong>
-          <span>Badges</span>
-        </div>
-      </div>
-
-      <h2>My {neighborhood.name}</h2>
+      <h2>My NYC</h2>
       <p>
-        {collectedBusinessIds.length} / {businesses.length} properties collected
+        {nyc.collected} / {nyc.total} properties collected across {neighborhoods.length} neighborhoods
       </p>
-      <ProgressBar value={collectedBusinessIds.length} max={businesses.length} />
+      <ProgressBar value={nyc.collected} max={nyc.total} />
+
+      <ul className="hood-progress-list">
+        {myNeighborhoods.map((n) => {
+          const p = byNeighborhood[n.id] ?? { collected: 0, total: 0 };
+          return (
+            <li key={n.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedNeighborhood(n.id);
+                  navigate("/app");
+                }}
+              >
+                <span className="hood-progress-list__name">
+                  {n.name}
+                  {n.id === neighborhood.id && <span className="hood-card__tag hood-card__tag--current">Current</span>}
+                </span>
+                <span className="hood-progress-list__count">
+                  {p.collected} / {p.total}
+                </span>
+                <ProgressBar value={p.collected} max={p.total} />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
       <ul className="settings-list">
         <li>
@@ -80,12 +136,16 @@ export function ProfilePage() {
         <p className="profile-page__empty">No check-ins yet — collect a property to get started.</p>
       ) : (
         <ul className="activity-list">
-          {recentVisits.map((business) => (
-            <li key={business.id} className="activity-list__item">
-              <span className="activity-list__icon">
-                <CheckIcon />
+          {recentVisits.map(({ visit, business }) => (
+            <li key={`${business.id}-${visit.timestamp}`} className="activity-list__item">
+              <BusinessLogo business={business} className="activity-list__art" />
+              <span className="activity-list__text">
+                <strong>{business.name}</strong>
+                <small>
+                  Collected · +{business.checkInTask.points + business.unlockPointsBonus} pts
+                </small>
               </span>
-              <span>Checked in at {business.name}</span>
+              <span className="activity-list__time">{timeAgo(visit.timestamp)}</span>
             </li>
           ))}
         </ul>
@@ -104,7 +164,9 @@ export function ProfilePage() {
                 <span className="activity-list__icon">
                   <CheckIcon />
                 </span>
-                <span>Redeemed {business.reward.title} at {business.name}</span>
+                <span>
+                  Redeemed {getEffectiveReward(id)?.title ?? business.reward.title} at {business.name}
+                </span>
               </li>
             );
           })}
@@ -119,14 +181,14 @@ export function ProfilePage() {
             <button
               type="button"
               className={pilotFeedback.discoveredNewPlace === true ? "pilot-feedback__btn pilot-feedback__btn--active" : "pilot-feedback__btn"}
-              onClick={() => setPilotFeedback({ discoveredNewPlace: true })}
+              onClick={() => answerFeedback({ discoveredNewPlace: true })}
             >
               Yes
             </button>
             <button
               type="button"
               className={pilotFeedback.discoveredNewPlace === false ? "pilot-feedback__btn pilot-feedback__btn--active" : "pilot-feedback__btn"}
-              onClick={() => setPilotFeedback({ discoveredNewPlace: false })}
+              onClick={() => answerFeedback({ discoveredNewPlace: false })}
             >
               No
             </button>
@@ -138,14 +200,14 @@ export function ProfilePage() {
             <button
               type="button"
               className={pilotFeedback.wouldExploreAgain === true ? "pilot-feedback__btn pilot-feedback__btn--active" : "pilot-feedback__btn"}
-              onClick={() => setPilotFeedback({ wouldExploreAgain: true })}
+              onClick={() => answerFeedback({ wouldExploreAgain: true })}
             >
               Yes
             </button>
             <button
               type="button"
               className={pilotFeedback.wouldExploreAgain === false ? "pilot-feedback__btn pilot-feedback__btn--active" : "pilot-feedback__btn"}
-              onClick={() => setPilotFeedback({ wouldExploreAgain: false })}
+              onClick={() => answerFeedback({ wouldExploreAgain: false })}
             >
               No
             </button>
@@ -177,8 +239,8 @@ export function ProfilePage() {
 
       {showResetConfirm && (
         <ConfirmModal
-          title="Reset progress?"
-          body="This restores the starting state — East Village Books collected, Coffee Project not yet collected, and all points, badges and redemptions reset."
+          title="Reset your progress?"
+          body={`Clears every check-in, point, badge, redemption and merchant edit, and starts over in the East Village.`}
           confirmLabel="Reset progress"
           onConfirm={() => {
             resetDemo();

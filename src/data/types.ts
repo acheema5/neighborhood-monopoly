@@ -26,6 +26,7 @@ export interface BusinessReward {
 
 export interface Business {
   id: string;
+  neighborhoodId: string;
   name: string;
   category: string;
   categoryGroup: CategoryGroup;
@@ -63,14 +64,20 @@ export interface Badge {
   description: string;
   type: BadgeType;
   associatedBusinessId?: string;
+  /** Set on a neighborhood's badge, earned by collecting any property there. */
+  neighborhoodId?: string;
 }
 
 export interface Neighborhood {
   id: string;
   name: string;
-  city: string;
-  demoArea: string;
-  disclaimer: string;
+  borough: string;
+  tagline: string;
+  /** "pilot" neighborhoods have full events, badges and menus; "open" ones use lightweight data. */
+  status: "pilot" | "open";
+  featured: boolean;
+  center: { lat: number; lng: number };
+  zoom: number;
 }
 
 export interface PlayerSeed {

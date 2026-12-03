@@ -1,12 +1,19 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useBusinesses } from "../hooks/useBusinesses";
-import { PlaceholderImage } from "../components/PlaceholderImage";
+import { getNeighborhood } from "../data/neighborhoods";
 import { ArrowLeftIcon, SearchIcon } from "../components/icons";
+import { BusinessLogo } from "../components/BusinessLogo";
 
 export function MerchantClaimPage() {
   const navigate = useNavigate();
-  const businesses = useBusinesses();
+  const [params] = useSearchParams();
+  const neighborhood = getNeighborhood(params.get("neighborhood") ?? undefined);
+  const allBusinesses = useBusinesses();
+  const businesses = useMemo(
+    () => allBusinesses.filter((b) => b.neighborhoodId === neighborhood.id),
+    [allBusinesses, neighborhood.id],
+  );
   const [query, setQuery] = useState("");
 
   const results = useMemo(() => {
@@ -20,11 +27,13 @@ export function MerchantClaimPage() {
   return (
     <div className="merchant-page">
       <Link to="/merchant" className="merchant-dashboard__switch">
-        <ArrowLeftIcon /> Change neighborhood
+        <ArrowLeftIcon /> {neighborhood.name} · Change neighborhood
       </Link>
 
       <h1>Claim your business</h1>
-      <p>Search by business name or address to claim your listing.</p>
+      <p>
+        {businesses.length} businesses in {neighborhood.name}. Search by name or address to claim your listing.
+      </p>
 
       <div className="explore-page__search-wrap">
         <SearchIcon />
@@ -42,12 +51,7 @@ export function MerchantClaimPage() {
         {results.map((business) => (
           <li key={business.id}>
             <div className="merchant-picker-row">
-              <PlaceholderImage
-                categoryGroup={business.categoryGroup}
-                rawCategory={business.category}
-                className="merchant-picker-row__image"
-                alt={`${business.name} category icon`}
-              />
+              <BusinessLogo business={business} className="merchant-picker-row__image" />
               <div className="merchant-picker-row__body">
                 <span className="business-card__category">{business.category}</span>
                 <strong>{business.name}</strong>

@@ -2,7 +2,7 @@
 
 **Project:** Cornell Tech Product Studio
 **Document:** Product direction, UX principles, and scope for the Maker Day 2 React prototype
-**Status:** Working vision, October 15, 2026 — supersedes the Phase 1 (Maker Day 1) scope below
+**Status:** Final Maker Day 2 build, December 2, 2026 — supersedes the Phase 1 (Maker Day 1) scope below
 
 ## 1. What we are building
 
@@ -29,7 +29,7 @@ People often pass by small businesses without knowing what makes them special. L
 
 1. **One clear journey, not fifteen average ones.** Discover → collect with a single check-in → earn a reward → (as a merchant) confirm it. Every screen supports this loop.
 2. **Local-first.** The small cafes, bookstores, record shops, and boutiques of the East Village are the stars.
-3. **Collecting is one step.** A single photo check-in collects a property — tap once, and a short external form opens for a storefront photo. Optional bonus activities award extra points but never block collection.
+3. **Collecting is one step.** A single photo check-in collects a property — tap once, add a storefront photo (or a sample photo when demoing on a laptop), and it's collected. Optional bonus activities award extra points but never block collection.
 4. **Modern consumer-product design.** Warm off-white surfaces, charcoal text, a single muted forest-green accent, restrained shadows, consistent radii, Inter typography. Gamification comes from collectible cards, badges, and progress — not childish styling.
 5. **Demo over infrastructure.** A compelling, coherent click-through experience is more valuable than backend complexity. No backend, auth, database, payments, or real QR/location verification exist or are implied.
 
@@ -50,27 +50,28 @@ People often pass by small businesses without knowing what makes them special. L
 
 ## 6. Resident navigation
 
-A persistent **bottom navigation bar** with four destinations: **Explore, Collection, Events, Profile.** Rewards and Badges live inside Collection as sub-tabs, with direct deep links from Profile (`/collection?tab=rewards`).
+A persistent **bottom tab bar**: **Explore, Collection, Check in, Events, Profile.** The raised **Check in** button opens a "Where are you?" sheet listing spots in the current neighborhood; picking one jumps straight to its photo check-in. Rewards and Badges live inside Collection as sub-tabs, with direct deep links from Profile (`/collection?tab=rewards`).
+
+On a laptop or projector the app renders inside a phone frame (status bar, rounded screen, home indicator) so it reads as the mobile app it is; on a real phone it fills the screen, and "Add to Home Screen" launches it full-screen with its own icon.
 
 ### A. Explore (default landing page)
 
-- Neighborhood header with a collection progress cue (`X / 22 places collected`) and progress bar.
-- Search bar and category chips (All, Food & Drink, Culture, Fashion).
-- A Leaflet/OpenStreetMap-based map (roughly half the screen) with branded markers — dark for uncollected, forest green for collected.
-- Tapping a marker reveals a bottom preview card (image, name, category, status, reward teaser); tapping the card opens the business detail page.
-- A horizontally scrolling "Nearby places" row below the map gives a second, map-independent way to reach every filtered business.
+- A full-screen map (Leaflet, Esri Light Gray canvas on OpenStreetMap data) with floating controls: the neighborhood switcher, a points pill, search, and category chips (All, Food & Drink, Culture, Fashion).
+- Branded markers — dark for uncollected, forest green for collected; the selected one is enlarged.
+- A swipeable card carousel at the bottom lists the neighborhood's places (illustrated storefront, reward teaser, +points or "In your collection"). Swiping a card highlights its pin; tapping a pin scrolls to its card. Tapping a card opens the business.
+- A progress pill (`X of 22 collected`) and a recenter button sit above the carousel.
 
 ### B. Business detail
 
 The central screen where discovery turns into action.
 
-1. Category-illustrated hero image, name, category, address, short description.
+1. Full-bleed illustrated storefront hero (each business gets its own deterministic facade, awning and sign), name, category, neighborhood, address, and quick actions: **Directions** (opens Google Maps), **Share** (native share sheet or copy link), **Menu**.
 2. Reward preview card (instant vs. points-based, clearly labeled).
-3. **Check in with a photo** — the single required action that collects the property. Confirms via a lightweight modal that opens an external Google Form (shop name pre-filled) for a verification photo, then shows a collected success state with points earned, badge unlocked, and reward unlocked. Re-visiting an already-collected business shows a checked-in state instead of a repeatable button — points are never re-awarded.
+3. **Check in with a photo** — the single required action that collects the property. Opens an in-app photo step (camera or photo library on a phone, with a "Use a sample photo" fallback), runs a brief simulated verification, then shows an animated success state: points counted up, every badge earned by that check-in (including milestones like Block Explorer), and the shop's reward with whether it's ready to redeem. Photos never leave the browser. Re-visiting an already-collected business shows a checked-in state instead of a repeatable button — points are never re-awarded.
 4. Optional bonus activities (e.g. "Discover this business", "Mark a simulated visit") — each awards a small amount of bonus points once, but none of them block collecting the property.
 5. Sample menu/catalog with an explicit "illustrative, not verified" disclaimer.
 6. Redeem Reward action (once collected) — opens a pending-confirmation flow (see Section 6D).
-7. Get Directions — opens a simulated, clearly-labeled directions modal; no real routing.
+7. A sticky bottom action bar: **Check in with a photo** before collecting, **Redeem reward** once it's redeemable.
 
 ### C. Collection
 
@@ -125,13 +126,23 @@ This state is defined in `src/data/eastVillageSeed.json` (`player.initialCollect
 
 ## 10. Maker Day 2 demo script
 
-1. **Discover** — Land on Explore. Search/filter to show the map and category chips work. Open Coffee Project New York from the map or the nearby row.
-2. **Collect** — On the business detail page, tap **Simulate check-in**, confirm in the modal. See the collected celebration (points, badge, reward unlocked).
-3. **View the collection** — Open Collection → Properties. Coffee Project now shows as collected; Badges shows Coffee Scout earned.
-4. **Redeem a reward** — Open Collection → Rewards, tap Redeem on the Coffee Project reward, confirm the request. Note the pending-confirmation state (not an instant claim).
-5. **Browse events** — Open Events. Show the Coffee Crawl card listing Coffee Project, La Cabra, and Veniero's, with a live collected-count.
-6. **Switch to the merchant portal** — From Profile, open "I am a merchant" → claim Coffee Project New York. Edit the description and tap **Save Profile** — prove it saved. Open Offers and show the offer toggle/edit. Open Redemptions, confirm the resident's pending request. Open Reports and show the recorded activity.
-7. **Close the loop** — Return to the resident app. Show the reward now marked Redeemed in the wallet and reward history.
+Before presenting: Profile → Settings → **Reset progress** so everything starts at 0 and the selected neighborhood is the East Village. On a laptop just open the site full-screen — it shows inside a phone frame. On a phone, add it to the home screen for the full-screen app.
+
+1. **Enter** — On the landing page tap **I'm a resident**. The NYC map shows all 17 neighborhoods with business counts; tap one to preview it, then pick the featured **East Village** card. Point out the progress header (0 / 22 here, 0 across NYC), the "how it works" hint, and the map.
+   - *Scale moment:* zoom the Explore map out — pins cluster into counts, then into one bubble per neighborhood. Tap **East Village** to fly back (or tap any other bubble to hop there).
+2. **Discover** — Swipe the card carousel: each card highlights its pin on the map. Type "coffee" in search (matches Coffee Project and La Cabra), or tap a category chip. Tap a pin, then open **Coffee Project New York**. Point out Directions / Share.
+3. **Collect** — The "Collect this property" card shows what you'll earn: +250 pts, the Coffee Scout badge, and an instant reward. Tap **Check in with a photo** → **Use a sample photo** (or take a real one on a phone) → **Check in & collect**. Show the success state: confetti, points count up, Coffee Scout badge, reward unlocked.
+4. **Build a streak of collections** — Tap the green **Check in** button in the tab bar → pick **La Cabra** (it opens straight to the photo step); collect **East Village Books** the same way. The third check-in also awards the **Block Explorer** milestone badge in the success state.
+5. **View the collection** — Collection → Properties shows three stamped cards; Badges shows the milestones at the top; Rewards shows the wallet with 750 pts.
+6. **Redeem** — In Rewards, tap **Redeem** on the Coffee Project reward → **Request redemption**. A live pass appears with a code (e.g. NM-KALU) and a ticking clock for the counter; the reward reads "Pending" until the shop confirms.
+7. **Another neighborhood** — Tap the neighborhood name at the top of Explore → **Chinatown**. The map flies there; collect **Nom Wah Tea Parlor**. The success screen shows the Chinatown Explorer badge and "1 of 7 in Chinatown". Profile → My NYC now lists both neighborhoods.
+8. **Events** — Open Events: the Coffee Crawl shows 2 / 3 collected with Coffee Project and La Cabra checked off.
+9. **Switch to the merchant portal** — Profile → **I am a merchant** → East Village → claim **Coffee Project New York**.
+   - **Business profile:** edit the description, **Save profile**.
+   - **Offers:** show the enable toggle and editable offer.
+   - **Redemptions:** the same code appears on the pending request — **Confirm redemption**.
+   - **Reports:** check-ins, collected status, and the confirmed redemption.
+10. **Close the loop** — Exit the portal (top-left arrow) and open Coffee Project again: the new description is live and the reward reads **Redeemed**. Profile → Reward history lists it.
 
 ## 11. Definition of done
 

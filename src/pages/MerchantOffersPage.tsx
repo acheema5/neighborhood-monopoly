@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
 import { MerchantBackLink } from "../components/MerchantBackLink";
+import { toast } from "../components/toast";
 import { CheckIcon } from "../components/icons";
 
 export function MerchantOffersPage() {
@@ -33,6 +34,7 @@ export function MerchantOffersPage() {
       ...(rewardInstant ? { instant: true } : {}),
     });
     setOfferSaved(true);
+    toast("Offer saved · live for residents");
   }
 
   return (

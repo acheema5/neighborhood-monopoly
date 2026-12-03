@@ -1,18 +1,33 @@
+import { BusinessLogo } from "../components/BusinessLogo";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
+import { badges } from "../data/badges";
+import { getNeighborhood } from "../data/neighborhoods";
+import type { Badge } from "../data/types";
 import { BonusActivities } from "../components/BonusActivities";
 import { UnlockModal } from "../components/UnlockModal";
 import { RedeemConfirmModal } from "../components/RedeemConfirmModal";
 import { VisitConfirmModal } from "../components/VisitConfirmModal";
-import { PlaceholderImage } from "../components/PlaceholderImage";
-import { ArrowLeftIcon, CameraIcon, CheckIcon, MapPinIcon } from "../components/icons";
-import { checkInFormUrl } from "../data/checkInForm";
+import { StorefrontArt } from "../components/StorefrontArt";
+import { toast } from "../components/toast";
+import {
+  ArrowLeftIcon,
+  CameraIcon,
+  CheckIcon,
+  DirectionsIcon,
+  ListIcon,
+  MapPinIcon,
+  ShareIcon,
+  StarIcon,
+  TagIcon,
+} from "../components/icons";
 
 export function BusinessDetailPage() {
   const { businessId } = useParams();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const business = useBusiness(businessId);
 
   const isCollected = useAppStore((s) => (business ? s.isCollected(business.id) : false));
@@ -28,41 +43,74 @@ export function BusinessDetailPage() {
   const checkInBusiness = useAppStore((s) => s.checkInBusiness);
   const logDiscoveryView = useAppStore((s) => s.logDiscoveryView);
 
-  const [showCheckInConfirm, setShowCheckInConfirm] = useState(false);
-  const [showUnlock, setShowUnlock] = useState(false);
+  // The tab bar's quick check-in links here with ?checkin=1 to open the camera step straight away.
+  const [showCheckInConfirm, setShowCheckInConfirm] = useState(() => searchParams.get("checkin") === "1" && !isCollected);
+  const [unlockedBadges, setUnlockedBadges] = useState<Badge[] | null>(null);
   const [showRedeem, setShowRedeem] = useState(false);
-  const [showDirections, setShowDirections] = useState(false);
 
   useEffect(() => {
     if (business) logDiscoveryView(business.id);
   }, [business, logDiscoveryView]);
 
+  useEffect(() => {
+    if (searchParams.has("checkin")) setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   if (!business) {
-    return <p>Business not found.</p>;
+    return (
+      <div className="detail__missing">
+        <h1>Place not found</h1>
+        <p>This listing may have moved.</p>
+        <Link to="/app" className="text-button">
+          Back to Explore
+        </Link>
+      </div>
+    );
   }
 
+  const hood = getNeighborhood(business.neighborhoodId);
+
   function handleConfirmCheckIn() {
-    window.open(checkInFormUrl(business!.name), "_blank", "noopener,noreferrer");
+    const before = useAppStore.getState().earnedBadgeIds;
     checkInBusiness(business!.id);
+    const after = useAppStore.getState().earnedBadgeIds;
     setShowCheckInConfirm(false);
-    setShowUnlock(true);
+    navigator.vibrate?.(40);
+    setUnlockedBadges(badges.filter((b) => after.includes(b.id) && !before.includes(b.id)));
+  }
+
+  async function handleShare() {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: business!.name, text: `${business!.name} on Neighborhood Monopoly`, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // Share sheet dismissed or clipboard unavailable — still confirm below.
+    }
+    toast("Link copied");
   }
 
   const totalCheckInPoints = business.checkInTask.points + business.unlockPointsBonus;
   const rewardEnabled = reward && reward.enabled !== false;
+  const pointsShort = reward && !reward.instant ? Math.max(reward.pointsCost - pointsBalance, 0) : 0;
+  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.name}, ${business.address}`)}`;
+  const canRedeemNow = isCollected && rewardEnabled && !isRedeemed && !isPendingRedemption && canRedeem;
 
   return (
-    <div className="business-detail">
-      <div className="business-detail__image-wrap">
-        <PlaceholderImage
-          categoryGroup={business.categoryGroup}
-          rawCategory={business.category}
-          className="business-detail__image"
-          alt={`${business.name} category icon`}
-        />
-        <button type="button" className="business-detail__back" onClick={() => navigate(-1)} aria-label="Back">
-          <ArrowLeftIcon />
-        </button>
+    <div className="detail">
+      <div className="detail__hero">
+        <StorefrontArt business={business} className="detail__art" />
+        <div className="detail__hero-bar">
+          <button type="button" className="detail__round" onClick={() => navigate(-1)} aria-label="Back">
+            <ArrowLeftIcon />
+          </button>
+          <button type="button" className="detail__round" onClick={handleShare} aria-label="Share">
+            <ShareIcon />
+          </button>
+        </div>
         {isCollected && (
           <span className="business-detail__collected-badge">
             <CheckIcon /> Collected
@@ -70,126 +118,135 @@ export function BusinessDetailPage() {
         )}
       </div>
 
-      <h1>{business.name}</h1>
-      <p className="business-detail__meta">
-        {business.category} · {business.address}
-      </p>
-      <p>{business.description}</p>
+      <div className="detail__sheet">
+        <BusinessLogo business={business} className="detail__logo" />
+        <span className="detail__eyebrow">
+          {business.category} · {hood.name}
+        </span>
+        <h1 className="detail__title">{business.name}</h1>
+        <p className="detail__address">
+          <MapPinIcon /> {business.address.replace(/, New York, NY \d+$/, "")}
+        </p>
 
-      {rewardEnabled && (
-        <div className="reward-preview-card">
-          <div>
-            <span className="reward-preview-card__eyebrow">
-              {reward!.instant ? "Unlocked on collection" : "Points reward"}
-            </span>
-            <strong>{reward!.title}</strong>
-            <span className="example-tag">Example — not redeemable</span>
+        <div className="detail__actions">
+          <a href={directionsUrl} target="_blank" rel="noreferrer" className="detail__action">
+            <DirectionsIcon />
+            Directions
+          </a>
+          <button type="button" className="detail__action" onClick={handleShare}>
+            <ShareIcon />
+            Share
+          </button>
+          <a href="#catalog" className="detail__action">
+            <ListIcon />
+            {business.catalogLabel.replace(/^Sample (\w)/, (_, c: string) => c.toUpperCase())}
+          </a>
+        </div>
+
+        <p className="detail__description">{business.description}</p>
+
+        {!isCollected ? (
+          <div className="checkin-module">
+            <p className="checkin-module__title">Collect this property</p>
+            <ul className="perk-chips">
+              <li>
+                <StarIcon /> +{totalCheckInPoints} pts
+              </li>
+              <li>
+                <CheckIcon /> {business.badgeTitle} badge
+              </li>
+              {rewardEnabled && (
+                <li>
+                  <TagIcon /> {reward!.instant ? "Instant reward" : "Points reward"}
+                </li>
+              )}
+            </ul>
           </div>
-          <span className="reward-preview-card__cost">
-            {reward!.instant ? "Free" : `${reward!.pointsCost} pts`}
-          </span>
-        </div>
-      )}
+        ) : (
+          <div className="checkin-module checkin-module--done">
+            <CheckIcon />
+            <span>In your collection · +{totalCheckInPoints} pts earned</span>
+          </div>
+        )}
 
-      {!isCollected ? (
-        <div className="checkin-module">
-          <p className="checkin-module__explainer">
-            <CameraIcon /> Collecting is one step: check in with a photo to confirm your visit. You'll
-            earn {totalCheckInPoints} points and unlock the {business.badgeTitle} badge.
-          </p>
-          <button type="button" className="business-detail__cta" onClick={() => setShowCheckInConfirm(true)}>
-            Check in with a photo
-          </button>
-        </div>
-      ) : (
-        <div className="checkin-module checkin-module--done">
-          <CheckIcon />
-          <span>Checked in — this property is in your collection.</span>
-        </div>
-      )}
-
-      {business.bonusTasks.length > 0 && (
-        <>
-          <h2>Optional — earn bonus points</h2>
-          <BonusActivities business={business} />
-        </>
-      )}
-
-      <h2>{business.catalogLabel}</h2>
-      <ul className="business-detail__catalog">
-        {business.catalog.map((item) => (
-          <li key={item.id}>
-            <span>{item.name}</span>
-            <span>${item.priceUSD.toFixed(2)}</span>
-          </li>
-        ))}
-      </ul>
-
-      {isCollected && rewardEnabled && (
-        <>
-          <h2>
-            Reward <span className="example-tag">Example — not redeemable</span>
-          </h2>
-          <p className="business-detail__reward-preview">
-            {reward!.title}
-            {" · "}
-            {reward!.instant
-              ? "Free with collection"
-              : !isRedeemed && !canRedeem
-                ? `${Math.max(reward!.pointsCost - pointsBalance, 0)} more points needed`
-                : `${reward!.pointsCost} pts`}
-          </p>
-          <button
-            type="button"
-            className="business-detail__cta"
-            disabled={isRedeemed || isPendingRedemption || !canRedeem}
-            onClick={() => setShowRedeem(true)}
-          >
-            {isRedeemed
-              ? "Redeemed"
-              : isPendingRedemption
-                ? "Pending merchant confirmation"
-                : "Redeem reward"}
-          </button>
-        </>
-      )}
-
-      <button
-        type="button"
-        className="business-detail__cta business-detail__cta--secondary"
-        onClick={() => setShowDirections(true)}
-      >
-        <MapPinIcon /> Get directions
-      </button>
-
-      {showDirections && (
-        <div className="redeem-modal__overlay" role="dialog" aria-modal="true" onClick={() => setShowDirections(false)}>
-          <div className="redeem-modal" onClick={(e) => e.stopPropagation()}>
-            <p className="redeem-modal__eyebrow">Directions</p>
-            <h2 className="redeem-modal__name">{business.address}</h2>
-            <div className="redeem-modal__actions">
-              <button type="button" onClick={() => setShowDirections(false)}>
-                Close
-              </button>
+        {rewardEnabled && (
+          <div className={`reward-preview-card${isCollected ? "" : " reward-preview-card--locked"}`}>
+            <div className="reward-preview-card__row">
+              <div>
+                <span className="reward-preview-card__eyebrow">
+                  {reward!.instant ? "Reward · unlocked on collection" : "Reward · redeem with points"}
+                  <span className="example-tag">Sample</span>
+                </span>
+                <strong>{reward!.title}</strong>
+              </div>
+              <span className="reward-preview-card__cost">
+                {reward!.instant ? "Free" : `${reward!.pointsCost} pts`}
+              </span>
             </div>
+            <p className="reward-preview-card__hint">
+              {!isCollected
+                ? "Check in to unlock this reward."
+                : isRedeemed
+                  ? "Redeemed — thanks for shopping local."
+                  : isPendingRedemption
+                    ? "Waiting for the shop to confirm your request."
+                    : pointsShort > 0
+                      ? `${pointsShort} more pts to redeem.`
+                      : "Ready to redeem at the counter."}
+            </p>
           </div>
-        </div>
-      )}
+        )}
+
+        {business.bonusTasks.length > 0 && (
+          <>
+            <h2>Bonus points · optional</h2>
+            <BonusActivities business={business} />
+          </>
+        )}
+
+        <h2 id="catalog">{business.catalogLabel}</h2>
+        <ul className="business-detail__catalog">
+          {business.catalog.map((item) => (
+            <li key={item.id}>
+              <span>{item.name}</span>
+              <span>${item.priceUSD.toFixed(2)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="detail__cta-bar">
+        {!isCollected ? (
+          <button type="button" className="detail__cta" onClick={() => setShowCheckInConfirm(true)}>
+            <CameraIcon /> Check in with a photo
+            <span className="detail__cta-pts">+{totalCheckInPoints}</span>
+          </button>
+        ) : canRedeemNow ? (
+          <button type="button" className="detail__cta" onClick={() => setShowRedeem(true)}>
+            <TagIcon /> Redeem reward
+          </button>
+        ) : (
+          <button type="button" className="detail__cta detail__cta--quiet" onClick={() => navigate("/app/collection")}>
+            <CheckIcon /> Collected · view collection
+          </button>
+        )}
+      </div>
 
       {showCheckInConfirm && (
         <VisitConfirmModal
-          businessName={business.name}
+          business={business}
           onCancel={() => setShowCheckInConfirm(false)}
           onConfirm={handleConfirmCheckIn}
         />
       )}
 
-      {showUnlock && (
+      {unlockedBadges && (
         <UnlockModal
           business={business}
+          newBadges={unlockedBadges}
           onViewCollection={() => navigate("/app/collection")}
           onExploreMore={() => {
-            setShowUnlock(false);
+            setUnlockedBadges(null);
             navigate("/app");
           }}
         />

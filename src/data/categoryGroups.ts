@@ -17,4 +17,11 @@ export const CATEGORY_GROUP_BY_RAW_CATEGORY: Record<string, CategoryGroup> = {
   Vintage: "Fashion",
   Fashion: "Fashion",
   "Plants & Gifts": "Culture",
+  Deli: "Food & Drink",
+  "Specialty Food": "Food & Drink",
+  Market: "Food & Drink",
+  Comedy: "Culture",
+  Theater: "Culture",
+  Museum: "Culture",
+  Gifts: "Culture",
 };

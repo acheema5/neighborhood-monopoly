@@ -1,0 +1,1065 @@
+{
+  "source": "Real businesses. Names and addresses from public listings; each confirmed as a named place in OpenStreetMap (Nominatim) or by a web search in Dec 2026, with coordinates from OpenStreetMap. Menus and rewards are generated mock data.",
+  "businesses": [
+    {
+      "id": "joes-pizza",
+      "neighborhoodId": "west-village",
+      "name": "Joe's Pizza",
+      "category": "Pizza",
+      "address": "7 Carmine St, New York, NY 10014",
+      "description": "The classic grab-a-slice counter on Carmine Street.",
+      "lat": 40.730567,
+      "lng": -74.002092
+    },
+    {
+      "id": "murrays-cheese",
+      "neighborhoodId": "west-village",
+      "name": "Murray's Cheese",
+      "category": "Specialty Food",
+      "address": "254 Bleecker St, New York, NY 10014",
+      "description": "Bleecker Street cheese counter with a long local history.",
+      "lat": 40.731005,
+      "lng": -74.003025
+    },
+    {
+      "id": "magnolia-bakery",
+      "neighborhoodId": "west-village",
+      "name": "Magnolia Bakery",
+      "category": "Bakery",
+      "address": "401 Bleecker St, New York, NY 10014",
+      "description": "The original Bleecker Street location of the cupcake bakery.",
+      "lat": 40.735888,
+      "lng": -74.005
+    },
+    {
+      "id": "three-lives-company",
+      "neighborhoodId": "west-village",
+      "name": "Three Lives & Company",
+      "category": "Books",
+      "address": "154 W 10th St, New York, NY 10014",
+      "description": "A small, beloved independent bookstore on a Village corner.",
+      "lat": 40.734363,
+      "lng": -74.001525
+    },
+    {
+      "id": "corner-bistro",
+      "neighborhoodId": "west-village",
+      "name": "Corner Bistro",
+      "category": "Bar",
+      "address": "331 W 4th St, New York, NY 10014",
+      "description": "Old-school tavern known for its burgers.",
+      "lat": 40.738038,
+      "lng": -74.003763
+    },
+    {
+      "id": "smalls-jazz-club",
+      "neighborhoodId": "west-village",
+      "name": "Smalls Jazz Club",
+      "category": "Music",
+      "address": "183 W 10th St, New York, NY 10014",
+      "description": "Basement jazz club with sets late into the night.",
+      "lat": 40.734381,
+      "lng": -74.00273
+    },
+    {
+      "id": "village-vanguard",
+      "neighborhoodId": "west-village",
+      "name": "Village Vanguard",
+      "category": "Music",
+      "address": "178 7th Ave S, New York, NY 10014",
+      "description": "Legendary jazz club in a wedge-shaped basement on Seventh Avenue.",
+      "lat": 40.73602,
+      "lng": -74.001639
+    },
+    {
+      "id": "rosemarys",
+      "neighborhoodId": "west-village",
+      "name": "Rosemary's",
+      "category": "Restaurant",
+      "address": "18 Greenwich Ave, New York, NY 10011",
+      "description": "Italian restaurant with a garden on its roof.",
+      "lat": 40.734788,
+      "lng": -73.99986
+    },
+    {
+      "id": "caffe-reggio",
+      "neighborhoodId": "greenwich-village",
+      "name": "Caffe Reggio",
+      "category": "Coffee",
+      "address": "119 MacDougal St, New York, NY 10012",
+      "description": "Historic MacDougal Street cafe with an antique espresso machine.",
+      "lat": 40.730322,
+      "lng": -74.000362
+    },
+    {
+      "id": "mamouns-falafel",
+      "neighborhoodId": "greenwich-village",
+      "name": "Mamoun's Falafel",
+      "category": "Restaurant",
+      "address": "119 MacDougal St, New York, NY 10012",
+      "description": "Long-running falafel and shawarma counter.",
+      "lat": 40.730237,
+      "lng": -74.000428
+    },
+    {
+      "id": "comedy-cellar",
+      "neighborhoodId": "greenwich-village",
+      "name": "Comedy Cellar",
+      "category": "Comedy",
+      "address": "117 MacDougal St, New York, NY 10012",
+      "description": "Basement stand-up club on MacDougal Street.",
+      "lat": 40.730194,
+      "lng": -74.000565
+    },
+    {
+      "id": "blue-note-jazz-club",
+      "neighborhoodId": "greenwich-village",
+      "name": "Blue Note Jazz Club",
+      "category": "Music",
+      "address": "131 W 3rd St, New York, NY 10012",
+      "description": "Jazz club near Washington Square Park.",
+      "lat": 40.730832,
+      "lng": -74.000725
+    },
+    {
+      "id": "minetta-tavern",
+      "neighborhoodId": "greenwich-village",
+      "name": "Minetta Tavern",
+      "category": "Restaurant",
+      "address": "113 MacDougal St, New York, NY 10012",
+      "description": "Vintage Village tavern turned bistro.",
+      "lat": 40.729965,
+      "lng": -74.00063
+    },
+    {
+      "id": "porto-rico-importing-co",
+      "neighborhoodId": "greenwich-village",
+      "name": "Porto Rico Importing Co.",
+      "category": "Coffee",
+      "address": "201 Bleecker St, New York, NY 10012",
+      "description": "Coffee bean and tea shop on Bleecker Street.",
+      "lat": 40.729531,
+      "lng": -74.001589
+    },
+    {
+      "id": "strand-book-store",
+      "neighborhoodId": "greenwich-village",
+      "name": "Strand Book Store",
+      "category": "Books",
+      "address": "828 Broadway, New York, NY 10003",
+      "description": "Famous for its \"18 miles of books\" at Broadway and 12th.",
+      "lat": 40.73328,
+      "lng": -73.99094
+    },
+    {
+      "id": "katzs-delicatessen",
+      "neighborhoodId": "lower-east-side",
+      "name": "Katz's Delicatessen",
+      "category": "Deli",
+      "address": "205 E Houston St, New York, NY 10002",
+      "description": "Pastrami institution on Houston Street.",
+      "lat": 40.722343,
+      "lng": -73.987353
+    },
+    {
+      "id": "russ-daughters",
+      "neighborhoodId": "lower-east-side",
+      "name": "Russ & Daughters",
+      "category": "Specialty Food",
+      "address": "179 E Houston St, New York, NY 10002",
+      "description": "Appetizing shop known for smoked fish and bagels.",
+      "lat": 40.722583,
+      "lng": -73.988192
+    },
+    {
+      "id": "economy-candy",
+      "neighborhoodId": "lower-east-side",
+      "name": "Economy Candy",
+      "category": "Dessert",
+      "address": "108 Rivington St, New York, NY 10002",
+      "description": "Floor-to-ceiling candy shop on Rivington Street.",
+      "lat": 40.720052,
+      "lng": -73.987896
+    },
+    {
+      "id": "yonah-schimmel-knish-bakery",
+      "neighborhoodId": "lower-east-side",
+      "name": "Yonah Schimmel Knish Bakery",
+      "category": "Bakery",
+      "address": "137 E Houston St, New York, NY 10002",
+      "description": "Knish bakery on Houston Street.",
+      "lat": 40.723186,
+      "lng": -73.990131
+    },
+    {
+      "id": "essex-market",
+      "neighborhoodId": "lower-east-side",
+      "name": "Essex Market",
+      "category": "Market",
+      "address": "88 Essex St, New York, NY 10002",
+      "description": "Public market hall with dozens of local vendors.",
+      "lat": 40.717924,
+      "lng": -73.988051
+    },
+    {
+      "id": "doughnut-plant",
+      "neighborhoodId": "lower-east-side",
+      "name": "Doughnut Plant",
+      "category": "Bakery",
+      "address": "379 Grand St, New York, NY 10002",
+      "description": "The original Grand Street doughnut shop.",
+      "lat": 40.716341,
+      "lng": -73.988536
+    },
+    {
+      "id": "bowery-ballroom",
+      "neighborhoodId": "lower-east-side",
+      "name": "Bowery Ballroom",
+      "category": "Music",
+      "address": "6 Delancey St, New York, NY 10002",
+      "description": "Mid-size live music venue near the Bowery.",
+      "lat": 40.720445,
+      "lng": -73.993334
+    },
+    {
+      "id": "tenement-museum",
+      "neighborhoodId": "lower-east-side",
+      "name": "Tenement Museum",
+      "category": "Museum",
+      "address": "103 Orchard St, New York, NY 10002",
+      "description": "Museum telling immigrant stories through restored tenement apartments.",
+      "lat": 40.718784,
+      "lng": -73.990027
+    },
+    {
+      "id": "balthazar",
+      "neighborhoodId": "soho",
+      "name": "Balthazar",
+      "category": "Restaurant",
+      "address": "80 Spring St, New York, NY 10012",
+      "description": "Brasserie on Spring Street with a bakery next door.",
+      "lat": 40.722658,
+      "lng": -73.998164
+    },
+    {
+      "id": "dominique-ansel-bakery",
+      "neighborhoodId": "soho",
+      "name": "Dominique Ansel Bakery",
+      "category": "Bakery",
+      "address": "189 Spring St, New York, NY 10012",
+      "description": "Pastry shop on Spring Street.",
+      "lat": 40.725171,
+      "lng": -74.00295
+    },
+    {
+      "id": "mcnally-jackson-books",
+      "neighborhoodId": "soho",
+      "name": "McNally Jackson Books",
+      "category": "Books",
+      "address": "134 Prince St, New York, NY 10012",
+      "description": "Independent bookstore on Prince Street.",
+      "lat": 40.725491,
+      "lng": -74.00051
+    },
+    {
+      "id": "fanelli-cafe",
+      "neighborhoodId": "soho",
+      "name": "Fanelli Cafe",
+      "category": "Bar",
+      "address": "94 Prince St, New York, NY 10012",
+      "description": "Old corner bar on Prince and Mercer.",
+      "lat": 40.724607,
+      "lng": -73.99875
+    },
+    {
+      "id": "housing-works-bookstore-cafe",
+      "neighborhoodId": "soho",
+      "name": "Housing Works Bookstore Cafe",
+      "category": "Books",
+      "address": "126 Crosby St, New York, NY 10012",
+      "description": "Used bookstore and cafe supporting a nonprofit.",
+      "lat": 40.724587,
+      "lng": -73.996499
+    },
+    {
+      "id": "raouls",
+      "neighborhoodId": "soho",
+      "name": "Raoul's",
+      "category": "Restaurant",
+      "address": "180 Prince St, New York, NY 10012",
+      "description": "French bistro on Prince Street.",
+      "lat": 40.726244,
+      "lng": -74.002053
+    },
+    {
+      "id": "moma-design-store",
+      "neighborhoodId": "soho",
+      "name": "MoMA Design Store",
+      "category": "Gifts",
+      "address": "81 Spring St, New York, NY 10012",
+      "description": "Design objects and gifts from the museum's store.",
+      "lat": 40.722915,
+      "lng": -73.997978
+    },
+    {
+      "id": "il-buco",
+      "neighborhoodId": "noho",
+      "name": "Il Buco",
+      "category": "Restaurant",
+      "address": "47 Bond St, New York, NY 10012",
+      "description": "Rustic Italian restaurant on Bond Street.",
+      "lat": 40.725823,
+      "lng": -73.992994
+    },
+    {
+      "id": "the-public-theater",
+      "neighborhoodId": "noho",
+      "name": "The Public Theater",
+      "category": "Theater",
+      "address": "425 Lafayette St, New York, NY 10003",
+      "description": "Theater on Lafayette Street, home of Joe's Pub.",
+      "lat": 40.728929,
+      "lng": -73.991805
+    },
+    {
+      "id": "swift-hibernian-lounge",
+      "neighborhoodId": "noho",
+      "name": "Swift Hibernian Lounge",
+      "category": "Bar",
+      "address": "34 E 4th St, New York, NY 10003",
+      "description": "Irish pub on East 4th Street.",
+      "lat": 40.727309,
+      "lng": -73.992288
+    },
+    {
+      "id": "atla",
+      "neighborhoodId": "noho",
+      "name": "Atla",
+      "category": "Restaurant",
+      "address": "372 Lafayette St, New York, NY 10012",
+      "description": "All-day Mexican restaurant on Lafayette.",
+      "lat": 40.727096,
+      "lng": -73.993997
+    },
+    {
+      "id": "lafayette-grand-cafe-bakery",
+      "neighborhoodId": "noho",
+      "name": "Lafayette Grand Café & Bakery",
+      "category": "Bakery",
+      "address": "380 Lafayette St, New York, NY 10003",
+      "description": "French cafe and bakery at Great Jones Street.",
+      "lat": 40.727574,
+      "lng": -73.993705
+    },
+    {
+      "id": "great-jones-distilling-co",
+      "neighborhoodId": "noho",
+      "name": "Great Jones Distilling Co.",
+      "category": "Bar",
+      "address": "686 Broadway, New York, NY 10012",
+      "description": "Whiskey distillery and bar on Broadway.",
+      "lat": 40.72791,
+      "lng": -73.994231
+    },
+    {
+      "id": "lombardis",
+      "neighborhoodId": "nolita",
+      "name": "Lombardi's",
+      "category": "Pizza",
+      "address": "32 Spring St, New York, NY 10012",
+      "description": "Coal-oven pizzeria on Spring Street.",
+      "lat": 40.721593,
+      "lng": -73.995615
+    },
+    {
+      "id": "prince-street-pizza",
+      "neighborhoodId": "nolita",
+      "name": "Prince Street Pizza",
+      "category": "Pizza",
+      "address": "27 Prince St, New York, NY 10012",
+      "description": "Square-slice pizza counter on Prince Street.",
+      "lat": 40.722991,
+      "lng": -73.994585
+    },
+    {
+      "id": "cafe-habana",
+      "neighborhoodId": "nolita",
+      "name": "Café Habana",
+      "category": "Restaurant",
+      "address": "17 Prince St, New York, NY 10012",
+      "description": "Cuban-Mexican corner cafe.",
+      "lat": 40.722845,
+      "lng": -73.994228
+    },
+    {
+      "id": "rubirosa",
+      "neighborhoodId": "nolita",
+      "name": "Rubirosa",
+      "category": "Restaurant",
+      "address": "235 Mulberry St, New York, NY 10012",
+      "description": "Italian-American restaurant on Mulberry Street.",
+      "lat": 40.722723,
+      "lng": -73.996114
+    },
+    {
+      "id": "parisi-bakery",
+      "neighborhoodId": "nolita",
+      "name": "Parisi Bakery",
+      "category": "Bakery",
+      "address": "198 Mott St, New York, NY 10012",
+      "description": "Family-run Italian bread bakery on Mott Street.",
+      "lat": 40.721156,
+      "lng": -73.995537
+    },
+    {
+      "id": "sant-ambroeus",
+      "neighborhoodId": "nolita",
+      "name": "Sant Ambroeus",
+      "category": "Coffee",
+      "address": "265 Lafayette St, New York, NY 10012",
+      "description": "Milanese cafe and pastry bar on Lafayette.",
+      "lat": 40.723302,
+      "lng": -73.996542
+    },
+    {
+      "id": "nom-wah-tea-parlor",
+      "neighborhoodId": "chinatown",
+      "name": "Nom Wah Tea Parlor",
+      "category": "Restaurant",
+      "address": "13 Doyers St, New York, NY 10013",
+      "description": "Dim sum parlor on curving Doyers Street.",
+      "lat": 40.714459,
+      "lng": -73.998197
+    },
+    {
+      "id": "joes-shanghai",
+      "neighborhoodId": "chinatown",
+      "name": "Joe's Shanghai",
+      "category": "Restaurant",
+      "address": "46 Bowery, New York, NY 10013",
+      "description": "Soup dumpling spot on the Bowery.",
+      "lat": 40.715682,
+      "lng": -73.996655
+    },
+    {
+      "id": "chinatown-ice-cream-factory",
+      "neighborhoodId": "chinatown",
+      "name": "Chinatown Ice Cream Factory",
+      "category": "Ice Cream",
+      "address": "65 Bayard St, New York, NY 10013",
+      "description": "Ice cream shop with flavors like black sesame and lychee.",
+      "lat": 40.715416,
+      "lng": -73.998158
+    },
+    {
+      "id": "mei-lai-wah",
+      "neighborhoodId": "chinatown",
+      "name": "Mei Lai Wah",
+      "category": "Bakery",
+      "address": "64 Bayard St, New York, NY 10013",
+      "description": "Bakery known for roast pork buns.",
+      "lat": 40.715547,
+      "lng": -73.997958
+    },
+    {
+      "id": "wo-hop",
+      "neighborhoodId": "chinatown",
+      "name": "Wo Hop",
+      "category": "Restaurant",
+      "address": "17 Mott St, New York, NY 10013",
+      "description": "Late-night Cantonese basement restaurant on Mott Street.",
+      "lat": 40.714289,
+      "lng": -73.998868
+    },
+    {
+      "id": "xian-famous-foods",
+      "neighborhoodId": "chinatown",
+      "name": "Xi'an Famous Foods",
+      "category": "Noodle Shop",
+      "address": "45 Bayard St, New York, NY 10013",
+      "description": "Hand-pulled noodles in spicy cumin lamb and chili oil.",
+      "lat": 40.715127,
+      "lng": -73.997325
+    },
+    {
+      "id": "kam-man-food",
+      "neighborhoodId": "chinatown",
+      "name": "Kam Man Food",
+      "category": "Market",
+      "address": "200 Canal St, New York, NY 10013",
+      "description": "Asian grocery and housewares store on Canal Street.",
+      "lat": 40.716849,
+      "lng": -73.998369
+    },
+    {
+      "id": "bubbys",
+      "neighborhoodId": "tribeca",
+      "name": "Bubby's",
+      "category": "Diner",
+      "address": "120 Hudson St, New York, NY 10013",
+      "description": "Comfort-food diner famous for pies and pancakes.",
+      "lat": 40.719823,
+      "lng": -74.008423
+    },
+    {
+      "id": "smith-mills",
+      "neighborhoodId": "tribeca",
+      "name": "Smith & Mills",
+      "category": "Bar",
+      "address": "71 N Moore St, New York, NY 10013",
+      "description": "Tiny cocktail bar in a former carriage house.",
+      "lat": 40.72018,
+      "lng": -74.009907
+    },
+    {
+      "id": "philip-williams-posters",
+      "neighborhoodId": "tribeca",
+      "name": "Philip Williams Posters",
+      "category": "Vintage",
+      "address": "122 Chambers St, New York, NY 10007",
+      "description": "Huge vintage poster shop.",
+      "lat": 40.714989,
+      "lng": -74.008909
+    },
+    {
+      "id": "locanda-verde",
+      "neighborhoodId": "tribeca",
+      "name": "Locanda Verde",
+      "category": "Restaurant",
+      "address": "377 Greenwich St, New York, NY 10013",
+      "description": "Italian restaurant at the Greenwich Hotel.",
+      "lat": 40.719878,
+      "lng": -74.010019
+    },
+    {
+      "id": "frenchette",
+      "neighborhoodId": "tribeca",
+      "name": "Frenchette",
+      "category": "Restaurant",
+      "address": "241 W Broadway, New York, NY 10013",
+      "description": "French brasserie on West Broadway.",
+      "lat": 40.719647,
+      "lng": -74.005757
+    },
+    {
+      "id": "puffys-tavern",
+      "neighborhoodId": "tribeca",
+      "name": "Puffy's Tavern",
+      "category": "Bar",
+      "address": "81 Hudson St, New York, NY 10013",
+      "description": "Neighborhood bar on Hudson Street.",
+      "lat": 40.718551,
+      "lng": -74.009037
+    },
+    {
+      "id": "chelsea-market",
+      "neighborhoodId": "chelsea",
+      "name": "Chelsea Market",
+      "category": "Market",
+      "address": "75 9th Ave, New York, NY 10011",
+      "description": "Food hall in the former Nabisco factory.",
+      "lat": 40.742051,
+      "lng": -74.004897
+    },
+    {
+      "id": "billys-bakery",
+      "neighborhoodId": "chelsea",
+      "name": "Billy's Bakery",
+      "category": "Bakery",
+      "address": "184 9th Ave, New York, NY 10011",
+      "description": "Cupcake and pie bakery on Ninth Avenue.",
+      "lat": 40.745342,
+      "lng": -74.001896
+    },
+    {
+      "id": "cookshop",
+      "neighborhoodId": "chelsea",
+      "name": "Cookshop",
+      "category": "Restaurant",
+      "address": "156 10th Ave, New York, NY 10011",
+      "description": "Seasonal American restaurant near the High Line.",
+      "lat": 40.74572,
+      "lng": -74.005428
+    },
+    {
+      "id": "printed-matter",
+      "neighborhoodId": "chelsea",
+      "name": "Printed Matter",
+      "category": "Books",
+      "address": "231 11th Ave, New York, NY 10001",
+      "description": "Nonprofit bookstore for artists' books.",
+      "lat": 40.750682,
+      "lng": -74.005931
+    },
+    {
+      "id": "empire-diner",
+      "neighborhoodId": "chelsea",
+      "name": "Empire Diner",
+      "category": "Diner",
+      "address": "210 10th Ave, New York, NY 10011",
+      "description": "Art deco diner car on Tenth Avenue.",
+      "lat": 40.747183,
+      "lng": -74.004311
+    },
+    {
+      "id": "192-books",
+      "neighborhoodId": "chelsea",
+      "name": "192 Books",
+      "category": "Books",
+      "address": "192 10th Ave, New York, NY 10011",
+      "description": "Small independent bookstore on Tenth Avenue.",
+      "lat": 40.746628,
+      "lng": -74.004726
+    },
+    {
+      "id": "eataly-flatiron",
+      "neighborhoodId": "flatiron",
+      "name": "Eataly Flatiron",
+      "category": "Market",
+      "address": "200 5th Ave, New York, NY 10010",
+      "description": "Italian marketplace across from Madison Square Park.",
+      "lat": 40.742213,
+      "lng": -73.98958
+    },
+    {
+      "id": "shake-shack-madison-square-park",
+      "neighborhoodId": "flatiron",
+      "name": "Shake Shack Madison Square Park",
+      "category": "Restaurant",
+      "address": "Madison Square Park, New York, NY 10010",
+      "description": "The original Shake Shack kiosk in the park.",
+      "lat": 40.741511,
+      "lng": -73.988173
+    },
+    {
+      "id": "rizzoli-bookstore",
+      "neighborhoodId": "flatiron",
+      "name": "Rizzoli Bookstore",
+      "category": "Books",
+      "address": "1133 Broadway, New York, NY 10010",
+      "description": "Art and design bookstore on Broadway.",
+      "lat": 40.743576,
+      "lng": -73.989244
+    },
+    {
+      "id": "breads-bakery",
+      "neighborhoodId": "flatiron",
+      "name": "Breads Bakery",
+      "category": "Bakery",
+      "address": "18 E 16th St, New York, NY 10003",
+      "description": "Bakery known for chocolate babka.",
+      "lat": 40.736808,
+      "lng": -73.991679
+    },
+    {
+      "id": "abc-carpet-home",
+      "neighborhoodId": "flatiron",
+      "name": "ABC Carpet & Home",
+      "category": "Gifts",
+      "address": "888 Broadway, New York, NY 10003",
+      "description": "Multi-floor home goods emporium on Broadway.",
+      "lat": 40.73824,
+      "lng": -73.989842
+    },
+    {
+      "id": "old-town-bar",
+      "neighborhoodId": "flatiron",
+      "name": "Old Town Bar",
+      "category": "Bar",
+      "address": "45 E 18th St, New York, NY 10003",
+      "description": "Wood-paneled bar near Union Square.",
+      "lat": 40.737538,
+      "lng": -73.989209
+    },
+    {
+      "id": "fishs-eddy",
+      "neighborhoodId": "flatiron",
+      "name": "Fishs Eddy",
+      "category": "Gifts",
+      "address": "889 Broadway, New York, NY 10003",
+      "description": "Dishware and kitchen goods store.",
+      "lat": 40.738709,
+      "lng": -73.990047
+    },
+    {
+      "id": "petes-tavern",
+      "neighborhoodId": "gramercy",
+      "name": "Pete's Tavern",
+      "category": "Bar",
+      "address": "129 E 18th St, New York, NY 10003",
+      "description": "Tavern on Irving Place.",
+      "lat": 40.736506,
+      "lng": -73.986711
+    },
+    {
+      "id": "gramercy-tavern",
+      "neighborhoodId": "gramercy",
+      "name": "Gramercy Tavern",
+      "category": "Restaurant",
+      "address": "42 E 20th St, New York, NY 10003",
+      "description": "Seasonal American restaurant with a front tavern room.",
+      "lat": 40.738389,
+      "lng": -73.988414
+    },
+    {
+      "id": "union-square-cafe",
+      "neighborhoodId": "gramercy",
+      "name": "Union Square Cafe",
+      "category": "Restaurant",
+      "address": "101 E 19th St, New York, NY 10003",
+      "description": "Restaurant at Park Avenue South and 19th.",
+      "lat": 40.737758,
+      "lng": -73.987858
+    },
+    {
+      "id": "irving-farm-coffee-roasters",
+      "neighborhoodId": "gramercy",
+      "name": "Irving Farm Coffee Roasters",
+      "category": "Coffee",
+      "address": "71 Irving Pl, New York, NY 10003",
+      "description": "Coffee shop on Irving Place.",
+      "lat": 40.736787,
+      "lng": -73.986908
+    },
+    {
+      "id": "friend-of-a-farmer",
+      "neighborhoodId": "gramercy",
+      "name": "Friend of a Farmer",
+      "category": "Restaurant",
+      "address": "77 Irving Pl, New York, NY 10003",
+      "description": "Country-style brunch spot on Irving Place.",
+      "lat": 40.736848,
+      "lng": -73.986864
+    },
+    {
+      "id": "rolfs",
+      "neighborhoodId": "gramercy",
+      "name": "Rolf's",
+      "category": "Bar",
+      "address": "281 3rd Ave, New York, NY 10010",
+      "description": "German restaurant famous for over-the-top holiday decor.",
+      "lat": 40.737989,
+      "lng": -73.983522
+    },
+    {
+      "id": "ess-a-bagel",
+      "neighborhoodId": "gramercy",
+      "name": "Ess-a-Bagel",
+      "category": "Bakery",
+      "address": "324 1st Ave, New York, NY 10009",
+      "description": "Hand-rolled bagel shop on First Avenue.",
+      "lat": 40.734245,
+      "lng": -73.980054
+    },
+    {
+      "id": "grand-central-oyster-bar",
+      "neighborhoodId": "midtown",
+      "name": "Grand Central Oyster Bar",
+      "category": "Restaurant",
+      "address": "89 E 42nd St, New York, NY 10017",
+      "description": "Vaulted-ceiling oyster bar inside Grand Central.",
+      "lat": 40.752419,
+      "lng": -73.977343
+    },
+    {
+      "id": "kinokuniya-bookstore",
+      "neighborhoodId": "midtown",
+      "name": "Kinokuniya Bookstore",
+      "category": "Books",
+      "address": "1073 6th Ave, New York, NY 10018",
+      "description": "Japanese bookstore across from Bryant Park.",
+      "lat": 40.754061,
+      "lng": -73.984907
+    },
+    {
+      "id": "the-russian-tea-room",
+      "neighborhoodId": "midtown",
+      "name": "The Russian Tea Room",
+      "category": "Restaurant",
+      "address": "150 W 57th St, New York, NY 10019",
+      "description": "Lavish restaurant next to Carnegie Hall.",
+      "lat": 40.765034,
+      "lng": -73.9793
+    },
+    {
+      "id": "carnegie-hall",
+      "neighborhoodId": "midtown",
+      "name": "Carnegie Hall",
+      "category": "Music",
+      "address": "881 7th Ave, New York, NY 10019",
+      "description": "Concert hall at Seventh Avenue and 57th.",
+      "lat": 40.76503,
+      "lng": -73.979887
+    },
+    {
+      "id": "ellens-stardust-diner",
+      "neighborhoodId": "midtown",
+      "name": "Ellen's Stardust Diner",
+      "category": "Diner",
+      "address": "1650 Broadway, New York, NY 10019",
+      "description": "Diner with singing waitstaff.",
+      "lat": 40.761848,
+      "lng": -73.983503
+    },
+    {
+      "id": "argosy-book-store",
+      "neighborhoodId": "midtown",
+      "name": "Argosy Book Store",
+      "category": "Books",
+      "address": "116 E 59th St, New York, NY 10022",
+      "description": "Antiquarian bookstore on East 59th.",
+      "lat": 40.762373,
+      "lng": -73.969177
+    },
+    {
+      "id": "bergdorf-goodman",
+      "neighborhoodId": "midtown",
+      "name": "Bergdorf Goodman",
+      "category": "Fashion",
+      "address": "754 5th Ave, New York, NY 10019",
+      "description": "Luxury department store on Fifth Avenue.",
+      "lat": 40.763325,
+      "lng": -73.97336
+    },
+    {
+      "id": "amys-bread",
+      "neighborhoodId": "hells-kitchen",
+      "name": "Amy's Bread",
+      "category": "Bakery",
+      "address": "672 9th Ave, New York, NY 10036",
+      "description": "Bread and pastry bakery on Ninth Avenue.",
+      "lat": 40.761249,
+      "lng": -73.99035
+    },
+    {
+      "id": "gotham-west-market",
+      "neighborhoodId": "hells-kitchen",
+      "name": "Gotham West Market",
+      "category": "Market",
+      "address": "600 11th Ave, New York, NY 10036",
+      "description": "Food hall on Eleventh Avenue.",
+      "lat": 40.762143,
+      "lng": -73.996945
+    },
+    {
+      "id": "pure-thai-cookhouse",
+      "neighborhoodId": "hells-kitchen",
+      "name": "Pure Thai Cookhouse",
+      "category": "Noodle Shop",
+      "address": "766 9th Ave, New York, NY 10019",
+      "description": "Tiny Thai noodle shop on Ninth Avenue.",
+      "lat": 40.764243,
+      "lng": -73.988111
+    },
+    {
+      "id": "rudys-bar-grill",
+      "neighborhoodId": "hells-kitchen",
+      "name": "Rudy's Bar & Grill",
+      "category": "Bar",
+      "address": "627 9th Ave, New York, NY 10036",
+      "description": "Dive bar with free hot dogs and a pig out front.",
+      "lat": 40.759988,
+      "lng": -73.991726
+    },
+    {
+      "id": "birdland-jazz-club",
+      "neighborhoodId": "hells-kitchen",
+      "name": "Birdland Jazz Club",
+      "category": "Music",
+      "address": "315 W 44th St, New York, NY 10036",
+      "description": "Jazz club in the Theater District.",
+      "lat": 40.759006,
+      "lng": -73.989684
+    },
+    {
+      "id": "gallaghers-steakhouse",
+      "neighborhoodId": "hells-kitchen",
+      "name": "Gallaghers Steakhouse",
+      "category": "Restaurant",
+      "address": "228 W 52nd St, New York, NY 10019",
+      "description": "Steakhouse with its meat locker on display.",
+      "lat": 40.762853,
+      "lng": -73.983832
+    },
+    {
+      "id": "lexington-candy-shop",
+      "neighborhoodId": "upper-east-side",
+      "name": "Lexington Candy Shop",
+      "category": "Diner",
+      "address": "1226 Lexington Ave, New York, NY 10028",
+      "description": "Vintage luncheonette and soda fountain.",
+      "lat": 40.77751,
+      "lng": -73.957216
+    },
+    {
+      "id": "e-a-t",
+      "neighborhoodId": "upper-east-side",
+      "name": "E.A.T.",
+      "category": "Restaurant",
+      "address": "1064 Madison Ave, New York, NY 10028",
+      "description": "Cafe and food shop on Madison Avenue.",
+      "lat": 40.777336,
+      "lng": -73.96159
+    },
+    {
+      "id": "j-g-melon",
+      "neighborhoodId": "upper-east-side",
+      "name": "J.G. Melon",
+      "category": "Bar",
+      "address": "1291 3rd Ave, New York, NY 10021",
+      "description": "Corner pub known for its burgers.",
+      "lat": 40.771073,
+      "lng": -73.959371
+    },
+    {
+      "id": "schaller-weber",
+      "neighborhoodId": "upper-east-side",
+      "name": "Schaller & Weber",
+      "category": "Specialty Food",
+      "address": "1654 2nd Ave, New York, NY 10028",
+      "description": "German butcher shop from old Yorkville.",
+      "lat": 40.777597,
+      "lng": -73.951723
+    },
+    {
+      "id": "laduree",
+      "neighborhoodId": "upper-east-side",
+      "name": "Ladurée",
+      "category": "Bakery",
+      "address": "864 Madison Ave, New York, NY 10021",
+      "description": "Macaron shop on Madison Avenue.",
+      "lat": 40.770816,
+      "lng": -73.966339
+    },
+    {
+      "id": "zabars",
+      "neighborhoodId": "upper-west-side",
+      "name": "Zabar's",
+      "category": "Specialty Food",
+      "address": "2245 Broadway, New York, NY 10024",
+      "description": "Upper West Side food emporium on Broadway.",
+      "lat": 40.784902,
+      "lng": -73.979667
+    },
+    {
+      "id": "barney-greengrass",
+      "neighborhoodId": "upper-west-side",
+      "name": "Barney Greengrass",
+      "category": "Deli",
+      "address": "541 Amsterdam Ave, New York, NY 10024",
+      "description": "Smoked fish deli on Amsterdam.",
+      "lat": 40.787965,
+      "lng": -73.974554
+    },
+    {
+      "id": "levain-bakery",
+      "neighborhoodId": "upper-west-side",
+      "name": "Levain Bakery",
+      "category": "Bakery",
+      "address": "167 W 74th St, New York, NY 10023",
+      "description": "The original basement shop of the giant-cookie bakery.",
+      "lat": 40.781524,
+      "lng": -73.979264
+    },
+    {
+      "id": "grays-papaya",
+      "neighborhoodId": "upper-west-side",
+      "name": "Gray's Papaya",
+      "category": "Restaurant",
+      "address": "2090 Broadway, New York, NY 10023",
+      "description": "Hot dogs and papaya drinks at 72nd and Broadway.",
+      "lat": 40.778377,
+      "lng": -73.981575
+    },
+    {
+      "id": "jacobs-pickles",
+      "neighborhoodId": "upper-west-side",
+      "name": "Jacob's Pickles",
+      "category": "Restaurant",
+      "address": "509 Amsterdam Ave, New York, NY 10024",
+      "description": "Biscuits, fried chicken and pickles.",
+      "lat": 40.786596,
+      "lng": -73.97543
+    },
+    {
+      "id": "beacon-theatre",
+      "neighborhoodId": "upper-west-side",
+      "name": "Beacon Theatre",
+      "category": "Music",
+      "address": "2124 Broadway, New York, NY 10023",
+      "description": "Historic concert theater on Broadway.",
+      "lat": 40.78049,
+      "lng": -73.981131
+    },
+    {
+      "id": "sylvias-restaurant",
+      "neighborhoodId": "harlem",
+      "name": "Sylvia's Restaurant",
+      "category": "Restaurant",
+      "address": "328 Malcolm X Blvd, New York, NY 10027",
+      "description": "Soul food institution on Malcolm X Boulevard.",
+      "lat": 40.808628,
+      "lng": -73.944519
+    },
+    {
+      "id": "red-rooster",
+      "neighborhoodId": "harlem",
+      "name": "Red Rooster",
+      "category": "Restaurant",
+      "address": "310 Malcolm X Blvd, New York, NY 10027",
+      "description": "Restaurant on Lenox celebrating Harlem's food.",
+      "lat": 40.807966,
+      "lng": -73.944911
+    },
+    {
+      "id": "amy-ruths",
+      "neighborhoodId": "harlem",
+      "name": "Amy Ruth's",
+      "category": "Restaurant",
+      "address": "113 W 116th St, New York, NY 10026",
+      "description": "Southern restaurant on West 116th.",
+      "lat": 40.80246,
+      "lng": -73.95023
+    },
+    {
+      "id": "apollo-theater",
+      "neighborhoodId": "harlem",
+      "name": "Apollo Theater",
+      "category": "Music",
+      "address": "253 W 125th St, New York, NY 10027",
+      "description": "Historic theater on 125th Street.",
+      "lat": 40.810089,
+      "lng": -73.949995
+    },
+    {
+      "id": "harlem-shake",
+      "neighborhoodId": "harlem",
+      "name": "Harlem Shake",
+      "category": "Diner",
+      "address": "100 W 124th St, New York, NY 10027",
+      "description": "Burger and shake shop on Lenox.",
+      "lat": 40.807112,
+      "lng": -73.946352
+    },
+    {
+      "id": "sugar-hill-creamery",
+      "neighborhoodId": "harlem",
+      "name": "Sugar Hill Creamery",
+      "category": "Ice Cream",
+      "address": "184 Malcolm X Blvd, New York, NY 10026",
+      "description": "Small-batch ice cream shop.",
+      "lat": 40.804073,
+      "lng": -73.947859
+    },
+    {
+      "id": "melbas",
+      "neighborhoodId": "harlem",
+      "name": "Melba's",
+      "category": "Restaurant",
+      "address": "300 W 114th St, New York, NY 10026",
+      "description": "Comfort-food restaurant on Frederick Douglass Boulevard.",
+      "lat": 40.803094,
+      "lng": -73.95657
+    }
+  ]
+}

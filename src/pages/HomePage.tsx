@@ -1,11 +1,23 @@
 import { useNavigate } from "react-router-dom";
 import { ChevronRightIcon } from "../components/icons";
+import { neighborhoods } from "../data/neighborhoods";
+import { businesses } from "../data/businesses";
+import { StorefrontArt } from "../components/StorefrontArt";
+
+const STREET = ["veselka", "a1-records", "coffee-project", "east-village-books", "venieros"];
 
 export function HomePage() {
   const navigate = useNavigate();
 
   return (
     <div className="home-page home-page--landing">
+      <div className="home-page__street" aria-hidden="true">
+        {businesses
+          .filter((b) => STREET.includes(b.id))
+          .map((b) => (
+            <StorefrontArt key={b.id} business={b} className="home-page__storefront" hideSign />
+          ))}
+      </div>
       <div className="home-page__card">
         <span className="home-page__kicker">No. 01 — Local Discovery</span>
         <h1>
@@ -13,14 +25,14 @@ export function HomePage() {
           <br />
           Monopoly
         </h1>
-        <p>Discover local businesses, collect them as properties, and earn rewards.</p>
+        <p>Discover local businesses across New York City, collect them as properties, and earn rewards.</p>
 
         <div className="home-page__options">
           <button type="button" className="home-page__option" onClick={() => navigate("/resident")}>
             <span className="home-page__option-index">01</span>
             <span className="home-page__option-body">
               <strong>I'm a resident</strong>
-              <span>Explore the neighborhood and collect properties</span>
+              <span>Explore {neighborhoods.length} Manhattan neighborhoods and collect properties</span>
             </span>
             <ChevronRightIcon className="home-page__option-arrow" />
           </button>

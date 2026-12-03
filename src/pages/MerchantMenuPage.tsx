@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
 import { MerchantBackLink } from "../components/MerchantBackLink";
+import { toast } from "../components/toast";
 import type { CatalogItem } from "../data/types";
 
 export function MerchantMenuPage() {
@@ -30,6 +31,7 @@ export function MerchantMenuPage() {
       { id: `item-${Date.now()}`, name: itemName.trim(), priceUSD: price, isMock: true },
     ];
     updateCatalog(business!.id, next);
+    toast(`Added ${itemName.trim()}`);
     setItemName("");
     setItemPrice("");
   }
@@ -47,6 +49,7 @@ export function MerchantMenuPage() {
       i.id === id ? { ...i, name: editItemName.trim(), priceUSD: price } : i,
     );
     updateCatalog(business!.id, next);
+    toast("Menu updated");
     setEditingItemId(null);
   }
 
@@ -55,6 +58,7 @@ export function MerchantMenuPage() {
       business!.id,
       business!.catalog.filter((i) => i.id !== id),
     );
+    toast("Item removed");
   }
 
   return (

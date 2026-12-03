@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
 import { MerchantBackLink } from "../components/MerchantBackLink";
+import { timeAgo } from "../data/levels";
 
 export function MerchantReportsPage() {
   const { businessId } = useParams();
@@ -13,9 +14,9 @@ export function MerchantReportsPage() {
   const isRedeemed = useAppStore((s) =>
     business ? s.redeemedRewardBusinessIds.includes(business.id) : false,
   );
-  const visitCount = useAppStore((s) =>
-    business ? s.visitLog.filter((v) => v.businessId === business.id).length : 0,
-  );
+  const visitLog = useAppStore((s) => s.visitLog);
+  const visits = business ? visitLog.filter((v) => v.businessId === business.id) : [];
+  const visitCount = visits.length;
 
   if (!business) {
     return <p>Business not found.</p>;
@@ -41,6 +42,26 @@ export function MerchantReportsPage() {
           <strong>{isRedeemed ? "1 confirmed" : isPending ? "1 pending" : "0"}</strong>
         </li>
       </ul>
+
+      <h2>Recent activity</h2>
+      {visits.length === 0 ? (
+        <p className="merchant-page__empty">No resident check-ins yet. They'll show up here the moment they happen.</p>
+      ) : (
+        <ul className="settings-list settings-list--readonly">
+          {[...visits].reverse().map((v) => (
+            <li key={v.timestamp}>
+              <span>Resident checked in with a photo</span>
+              <strong>{timeAgo(v.timestamp)}</strong>
+            </li>
+          ))}
+          {isRedeemed && (
+            <li>
+              <span>Reward redeemed at the counter</span>
+              <strong>Confirmed</strong>
+            </li>
+          )}
+        </ul>
+      )}
     </div>
   );
 }

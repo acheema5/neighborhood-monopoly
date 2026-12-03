@@ -1,32 +1,51 @@
 import { Link } from "react-router-dom";
 import type { Business } from "../data/types";
 import { useAppStore } from "../store/useAppStore";
-import { PlaceholderImage } from "./PlaceholderImage";
-import { ChevronRightIcon } from "./icons";
+import { StorefrontArt } from "./StorefrontArt";
+import { CheckIcon, StarIcon, TagIcon } from "./icons";
+import { BusinessLogo } from "./BusinessLogo";
 
-export function BusinessPreviewCard({ business }: { business: Business }) {
+/** A place card in the Explore carousel. */
+export function BusinessPreviewCard({ business, selected }: { business: Business; selected?: boolean }) {
   const isCollected = useAppStore((s) => s.isCollected(business.id));
   const reward = useAppStore((s) => s.getEffectiveReward(business.id));
+  const points = business.checkInTask.points + business.unlockPointsBonus;
 
   return (
-    <Link to={`/app/business/${business.id}`} className="preview-card">
-      <PlaceholderImage
-        categoryGroup={business.categoryGroup}
-        rawCategory={business.category}
-        className="preview-card__image"
-        alt={`${business.name} category icon`}
-      />
-      <div className="preview-card__body">
-        <span className="preview-card__category">{business.category}</span>
-        <h3 className="preview-card__name">{business.name}</h3>
-        <div className="preview-card__row">
-          <span className={`status-pill${isCollected ? " status-pill--collected" : ""}`}>
-            {isCollected ? "Collected" : "Not collected"}
+    <Link
+      to={`/app/business/${business.id}`}
+      data-id={business.id}
+      className={`place-card${selected ? " place-card--selected" : ""}${isCollected ? " place-card--collected" : ""}`}
+    >
+      <span className="place-card__art-wrap">
+        <StorefrontArt business={business} hideSign className="place-card__art" />
+        <BusinessLogo business={business} className="place-card__logo" />
+        {isCollected && (
+          <span className="place-card__stamp" aria-label="Collected">
+            <CheckIcon />
           </span>
-          {reward && <span className="preview-card__reward">{reward.title}</span>}
-        </div>
-      </div>
-      <ChevronRightIcon className="preview-card__chevron" />
+        )}
+      </span>
+      <span className="place-card__body">
+        <span className="place-card__category">{business.category}</span>
+        <strong className="place-card__name">{business.name}</strong>
+        {reward && reward.enabled !== false && (
+          <span className="place-card__reward">
+            <TagIcon /> {reward.title}
+          </span>
+        )}
+        <span className="place-card__footer">
+          {isCollected ? (
+            <span className="place-card__collected">
+              <CheckIcon /> In your collection
+            </span>
+          ) : (
+            <span className="place-card__points">
+              <StarIcon /> +{points} pts
+            </span>
+          )}
+        </span>
+      </span>
     </Link>
   );
 }

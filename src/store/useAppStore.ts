@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 import { businesses } from "../data/businesses";
 import { badges } from "../data/badges";
 import { playerSeed } from "../data/player";
+import { DEFAULT_NEIGHBORHOOD_ID } from "../data/neighborhoods";
 import type { BusinessReward, CatalogItem } from "../data/types";
 
 export interface VisitLogEntry {
@@ -23,6 +24,8 @@ export interface PilotFeedback {
 }
 
 interface AppState {
+  /** The neighborhood the resident is exploring; remembered between sessions. */
+  selectedNeighborhoodId: string;
   pointsBalance: number;
   collectedBusinessIds: string[];
   completedBonusTaskIdsByBusiness: Record<string, string[]>;
@@ -37,6 +40,7 @@ interface AppState {
   rewardOverrides: Record<string, BusinessReward>;
   pilotFeedback: PilotFeedback;
 
+  setSelectedNeighborhood: (neighborhoodId: string) => void;
   checkInBusiness: (businessId: string) => void;
   isCollected: (businessId: string) => boolean;
   completeBonusTask: (businessId: string, taskId: string) => void;
@@ -67,6 +71,7 @@ function buildInitialState() {
   });
 
   return {
+    selectedNeighborhoodId: DEFAULT_NEIGHBORHOOD_ID,
     pointsBalance: playerSeed.startingPoints,
     collectedBusinessIds,
     completedBonusTaskIdsByBusiness: {} as Record<string, string[]>,
@@ -91,7 +96,9 @@ function evaluateGlobalBadges(state: {
   const collected = businesses.filter((b) => state.collectedBusinessIds.includes(b.id));
 
   if (collected.length >= 3) earned.add("block-explorer");
-  if (collected.length === businesses.length) earned.add("local-legend");
+  const pilot = businesses.filter((b) => b.neighborhoodId === DEFAULT_NEIGHBORHOOD_ID);
+  if (pilot.every((b) => state.collectedBusinessIds.includes(b.id))) earned.add("local-legend");
+  if (new Set(collected.map((b) => b.neighborhoodId)).size >= 3) earned.add("neighborhood-hopper");
 
   const hasBookstore = collected.some((b) => b.category === "Books");
   const musicCount = collected.filter((b) => b.category === "Music").length;
@@ -108,6 +115,8 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       ...buildInitialState(),
+
+      setSelectedNeighborhood: (neighborhoodId) => set({ selectedNeighborhoodId: neighborhoodId }),
 
       checkInBusiness: (businessId) => {
         if (get().collectedBusinessIds.includes(businessId)) return;

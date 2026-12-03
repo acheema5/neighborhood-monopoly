@@ -1,6 +1,8 @@
+import { BusinessLogo } from "../components/BusinessLogo";
 import { Link, useParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
+import { StorefrontArt } from "../components/StorefrontArt";
 import {
   ArrowLeftIcon,
   ChartIcon,
@@ -40,6 +42,14 @@ export function MerchantOverviewPage() {
       <Link to="/merchant/claim" className="merchant-dashboard__switch">
         <ArrowLeftIcon /> Switch business
       </Link>
+
+      <div className="merchant-hero">
+        <StorefrontArt business={business} className="merchant-hero__art" />
+        <BusinessLogo business={business} className="merchant-hero__logo" />
+        <span className="merchant-hero__live">
+          <span className="redeem-pass__dot" /> Live on Neighborhood Monopoly
+        </span>
+      </div>
 
       <h1 className="merchant-page__business-name">{business.name}</h1>
       <p className="business-detail__meta">

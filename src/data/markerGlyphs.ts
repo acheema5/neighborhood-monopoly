@@ -9,6 +9,8 @@ const GLYPH_PATHS: Record<string, string> = {
   book: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v16H5.5A1.5 1.5 0 0 0 4 20.5Z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v16h5.5a1.5 1.5 0 0 1 1.5 1.5Z"/>',
   music: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
   bag: '<path d="M6 7h12l1 13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  ticket:
+    '<path d="M3.5 9a2 2 0 0 0 0 4v3.5a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1V13a2 2 0 0 1 0-4V6.5a1 1 0 0 0-1-1h-15a1 1 0 0 0-1 1Z"/>',
 };
 
 const GLYPH_BY_CATEGORY: Record<string, keyof typeof GLYPH_PATHS> = {
@@ -28,6 +30,13 @@ const GLYPH_BY_CATEGORY: Record<string, keyof typeof GLYPH_PATHS> = {
   Vintage: "bag",
   Fashion: "bag",
   "Plants & Gifts": "bag",
+  Deli: "utensils",
+  "Specialty Food": "utensils",
+  Market: "utensils",
+  Comedy: "ticket",
+  Theater: "ticket",
+  Museum: "ticket",
+  Gifts: "bag",
 };
 
 export function markerGlyphSvg(category: string): string {

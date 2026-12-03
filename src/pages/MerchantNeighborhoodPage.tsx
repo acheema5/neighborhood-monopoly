@@ -8,7 +8,7 @@ export function MerchantNeighborhoodPage() {
     <div className="merchant-page">
       <h1>Select a neighborhood</h1>
       <p>Choose where your business is located to get started.</p>
-      <NeighborhoodPicker onSelect={() => navigate("/merchant/claim")} />
+      <NeighborhoodPicker showMap={false} onSelect={(id) => navigate(`/merchant/claim?neighborhood=${id}`)} />
     </div>
   );
 }

@@ -1,0 +1,226 @@
+{
+  "source": "Neighborhood centers are the average location of each neighborhood's listed businesses.",
+  "neighborhoods": [
+    {
+      "id": "east-village",
+      "name": "East Village",
+      "borough": "Manhattan",
+      "tagline": "Record shops, pierogi and St. Marks Place",
+      "status": "pilot",
+      "featured": true,
+      "center": {
+        "lat": 40.72827,
+        "lng": -73.98562
+      },
+      "zoom": 16
+    },
+    {
+      "id": "west-village",
+      "name": "West Village",
+      "borough": "Manhattan",
+      "tagline": "Crooked streets, jazz basements and Bleecker Street",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.73438,
+        "lng": -74.00245
+      },
+      "zoom": 16
+    },
+    {
+      "id": "greenwich-village",
+      "name": "Greenwich Village",
+      "borough": "Manhattan",
+      "tagline": "MacDougal Street cafes, comedy and Washington Square",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.73062,
+        "lng": -73.99932
+      },
+      "zoom": 16
+    },
+    {
+      "id": "lower-east-side",
+      "name": "Lower East Side",
+      "borough": "Manhattan",
+      "tagline": "Delis, candy and the history of Orchard Street",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.72021,
+        "lng": -73.98919
+      },
+      "zoom": 16
+    },
+    {
+      "id": "soho",
+      "name": "SoHo",
+      "borough": "Manhattan",
+      "tagline": "Cast-iron blocks, bistros and bookshops",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.72452,
+        "lng": -73.99956
+      },
+      "zoom": 16
+    },
+    {
+      "id": "noho",
+      "name": "NoHo",
+      "borough": "Manhattan",
+      "tagline": "Bond Street dining and the Public Theater",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.72744,
+        "lng": -73.99317
+      },
+      "zoom": 16
+    },
+    {
+      "id": "nolita",
+      "name": "Nolita",
+      "borough": "Manhattan",
+      "tagline": "Pizza counters and cafes on Mott and Prince",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.72243,
+        "lng": -73.99544
+      },
+      "zoom": 16
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "borough": "Manhattan",
+      "tagline": "Dim sum, bakeries and Mott Street institutions",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.71534,
+        "lng": -73.99793
+      },
+      "zoom": 16
+    },
+    {
+      "id": "tribeca",
+      "name": "Tribeca",
+      "borough": "Manhattan",
+      "tagline": "Converted warehouses and neighborhood taverns",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.71884,
+        "lng": -74.00868
+      },
+      "zoom": 16
+    },
+    {
+      "id": "chelsea",
+      "name": "Chelsea",
+      "borough": "Manhattan",
+      "tagline": "The High Line, galleries and Chelsea Market",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.74627,
+        "lng": -74.00453
+      },
+      "zoom": 15
+    },
+    {
+      "id": "flatiron",
+      "name": "Flatiron",
+      "borough": "Manhattan",
+      "tagline": "Madison Square Park and Broadway's shops",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.7398,
+        "lng": -73.98968
+      },
+      "zoom": 16
+    },
+    {
+      "id": "gramercy",
+      "name": "Gramercy",
+      "borough": "Manhattan",
+      "tagline": "Irving Place taverns and quiet cafes",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.73693,
+        "lng": -73.98576
+      },
+      "zoom": 16
+    },
+    {
+      "id": "midtown",
+      "name": "Midtown",
+      "borough": "Manhattan",
+      "tagline": "Grand Central, Carnegie Hall and Fifth Avenue",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.76058,
+        "lng": -73.97821
+      },
+      "zoom": 14
+    },
+    {
+      "id": "hells-kitchen",
+      "name": "Hell's Kitchen",
+      "borough": "Manhattan",
+      "tagline": "Ninth Avenue eats before the show",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.76158,
+        "lng": -73.99011
+      },
+      "zoom": 15
+    },
+    {
+      "id": "upper-east-side",
+      "name": "Upper East Side",
+      "borough": "Manhattan",
+      "tagline": "Madison Avenue, Yorkville and classic luncheonettes",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.77487,
+        "lng": -73.95925
+      },
+      "zoom": 15
+    },
+    {
+      "id": "upper-west-side",
+      "name": "Upper West Side",
+      "borough": "Manhattan",
+      "tagline": "Zabar's, smoked fish and Beacon Theatre nights",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.78331,
+        "lng": -73.9786
+      },
+      "zoom": 15
+    },
+    {
+      "id": "harlem",
+      "name": "Harlem",
+      "borough": "Manhattan",
+      "tagline": "Soul food, the Apollo and Lenox Avenue",
+      "status": "open",
+      "featured": false,
+      "center": {
+        "lat": 40.8062,
+        "lng": -73.94863
+      },
+      "zoom": 15
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { NeighborhoodEvent } from "../data/types";
 import { useBusinesses } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
-import { PlaceholderImage } from "./PlaceholderImage";
+import { StorefrontArt } from "./StorefrontArt";
 import { CheckIcon } from "./icons";
 
 export function EventCard({ event }: { event: NeighborhoodEvent }) {
@@ -18,12 +18,11 @@ export function EventCard({ event }: { event: NeighborhoodEvent }) {
   return (
     <div className="event-card">
       <div className="event-card__image-wrap">
-        <PlaceholderImage
-          categoryGroup={participants[0]?.categoryGroup ?? "Food & Drink"}
-          rawCategory={participants[0]?.category}
-          className="event-card__image"
-          alt={`${event.title} category icon`}
-        />
+        <div className="event-card__street">
+          {participants.slice(0, 3).map((p) => (
+            <StorefrontArt key={p.id} business={p} hideSign className="event-card__image" />
+          ))}
+        </div>
         {complete && (
           <span className="event-card__complete">
             <CheckIcon /> Route complete

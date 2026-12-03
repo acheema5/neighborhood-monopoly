@@ -247,6 +247,51 @@ export function MapPinIcon(props: IconProps) {
   );
 }
 
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+export function LocateIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M20 4 4 11l7 2 2 7Z" />
+    </svg>
+  );
+}
+
+export function ShareIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M12 15V3" />
+      <path d="m7.5 7.5 4.5-4.5 4.5 4.5" />
+      <path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" />
+    </svg>
+  );
+}
+
+export function DirectionsIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M11.3 2.7a1 1 0 0 1 1.4 0l8.6 8.6a1 1 0 0 1 0 1.4l-8.6 8.6a1 1 0 0 1-1.4 0l-8.6-8.6a1 1 0 0 1 0-1.4Z" />
+      <path d="M9 14v-2.5a1.5 1.5 0 0 1 1.5-1.5H15" />
+      <path d="m13 8 2 2-2 2" />
+    </svg>
+  );
+}
+
+export function ClockIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
 export const CATEGORY_ICON_BY_RAW_CATEGORY: Record<string, (props: IconProps) => React.JSX.Element> = {
   Coffee: CoffeeIcon,
   "Coffee & Bakery": CoffeeIcon,
@@ -264,4 +309,11 @@ export const CATEGORY_ICON_BY_RAW_CATEGORY: Record<string, (props: IconProps) =>
   Vintage: BagIcon,
   Fashion: BagIcon,
   "Plants & Gifts": BagIcon,
+  Deli: UtensilsIcon,
+  "Specialty Food": UtensilsIcon,
+  Market: UtensilsIcon,
+  Comedy: TicketIcon,
+  Theater: TicketIcon,
+  Museum: TicketIcon,
+  Gifts: BagIcon,
 };

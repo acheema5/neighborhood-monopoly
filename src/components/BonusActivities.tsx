@@ -1,6 +1,7 @@
 import type { Business } from "../data/types";
 import { useAppStore } from "../store/useAppStore";
 import { CheckIcon } from "./icons";
+import { toast } from "./toast";
 
 /** Optional bonus activities for a business — never block collecting the property. */
 export function BonusActivities({ business }: { business: Business }) {
@@ -19,7 +20,10 @@ export function BonusActivities({ business }: { business: Business }) {
               type="button"
               className="bonus-list__row"
               disabled={completed}
-              onClick={() => completeBonusTask(business.id, task.id)}
+              onClick={() => {
+                completeBonusTask(business.id, task.id);
+                toast(`+${task.points} pts · ${task.label}`);
+              }}
             >
               <span className={`bonus-list__check${completed ? " bonus-list__check--done" : ""}`}>
                 {completed && <CheckIcon />}

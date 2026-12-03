@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useBusinesses } from "../hooks/useBusinesses";
+import { useBusinesses, useNeighborhoodProgress, useSelectedNeighborhood } from "../hooks/useBusinesses";
 import { badges } from "../data/badges";
-import { neighborhood } from "../data/neighborhood";
+import { DEFAULT_NEIGHBORHOOD_ID } from "../data/neighborhoods";
 import { useAppStore } from "../store/useAppStore";
 import { BusinessCard } from "../components/BusinessCard";
 import { ProgressBar } from "../components/ProgressBar";
-import { PlaceholderImage } from "../components/PlaceholderImage";
-import { BookIcon, UtensilsIcon, BagIcon, StarIcon, LockIcon, CATEGORY_ICON_BY_RAW_CATEGORY } from "../components/icons";
+import { BookIcon, UtensilsIcon, BagIcon, StarIcon, LockIcon, MapPinIcon, CATEGORY_ICON_BY_RAW_CATEGORY } from "../components/icons";
 import { RedeemConfirmModal } from "../components/RedeemConfirmModal";
 import type { Business, CategoryGroup } from "../data/types";
+import { BusinessLogo } from "../components/BusinessLogo";
 
 const CATEGORIES: Array<{ label: "All" | CategoryGroup; Icon?: typeof BookIcon }> = [
   { label: "All" },
@@ -20,14 +20,15 @@ const CATEGORIES: Array<{ label: "All" | CategoryGroup; Icon?: typeof BookIcon }
 
 const SUB_TABS = ["Properties", "Rewards", "Badges"] as const;
 
-function badgeProgress(
-  badgeId: string,
-  collectedCount: number,
-  totalCount: number,
-  collected: Business[],
-): string | null {
-  if (badgeId === "block-explorer") return `${Math.min(collectedCount, 3)} / 3 collected`;
-  if (badgeId === "local-legend") return `${collectedCount} / ${totalCount} collected`;
+function badgeProgress(badgeId: string, collected: Business[], pilotTotal: number): string | null {
+  if (badgeId === "block-explorer") return `${Math.min(collected.length, 3)} / 3 collected`;
+  if (badgeId === "local-legend") {
+    const pilotCollected = collected.filter((b) => b.neighborhoodId === DEFAULT_NEIGHBORHOOD_ID).length;
+    return `${pilotCollected} / ${pilotTotal} collected`;
+  }
+  if (badgeId === "neighborhood-hopper") {
+    return `${Math.min(new Set(collected.map((b) => b.neighborhoodId)).size, 3)} / 3 neighborhoods`;
+  }
   if (badgeId === "culture-collector") {
     const hasBookstore = collected.some((b) => b.category === "Books") ? 1 : 0;
     const musicCount = Math.min(collected.filter((b) => b.category === "Music").length, 2);
@@ -51,13 +52,32 @@ export function CollectionPage() {
   const canRedeem = useAppStore((s) => s.canRedeem);
   const getEffectiveReward = useAppStore((s) => s.getEffectiveReward);
   const businesses = useBusinesses();
+  const neighborhood = useSelectedNeighborhood();
+  const { byNeighborhood, nyc } = useNeighborhoodProgress();
+  const local = byNeighborhood[neighborhood.id] ?? { collected: 0, total: 0 };
 
-  const filtered = businesses.filter((b) => category === "All" || b.categoryGroup === category);
+  const filtered = businesses.filter(
+    (b) => b.neighborhoodId === neighborhood.id && (category === "All" || b.categoryGroup === category),
+  );
   const collectedBusinesses = businesses.filter((b) => collectedBusinessIds.includes(b.id));
   const availableRewards = collectedBusinesses.filter((b) => getEffectiveReward(b.id)?.enabled !== false);
 
   const instantRewards = availableRewards.filter((b) => getEffectiveReward(b.id)?.instant);
   const pointsRewards = availableRewards.filter((b) => !getEffectiveReward(b.id)?.instant);
+
+  // Show milestones, everything earned, and what's still lockable in the current neighborhood.
+  const inNeighborhood = (badge: (typeof badges)[number]) =>
+    badge.neighborhoodId === neighborhood.id ||
+    businesses.find((b) => b.id === badge.associatedBusinessId)?.neighborhoodId === neighborhood.id;
+  const visibleBadges = badges.filter(
+    (badge) => badge.type === "milestone" || earnedBadgeIds.includes(badge.id) || inNeighborhood(badge),
+  );
+  // Milestones first, then earned before locked, so progress is visible without scrolling.
+  const sortedBadges = [...visibleBadges].sort((a, b) => {
+    const rank = (badge: (typeof badges)[number]) =>
+      (badge.type === "milestone" ? 0 : 2) + (earnedBadgeIds.includes(badge.id) ? 0 : 1);
+    return rank(a) - rank(b);
+  });
 
   return (
     <div className="collection-page">
@@ -68,9 +88,13 @@ export function CollectionPage() {
         </span>
       </div>
       <p>
-        {collectedBusinessIds.length} / {businesses.length} properties collected in {neighborhood.name}
+        <strong className="collection-page__local">
+          {local.collected} / {local.total} in {neighborhood.name}
+        </strong>
+        {" · "}
+        {nyc.collected} / {nyc.total} across NYC
       </p>
-      <ProgressBar value={collectedBusinessIds.length} max={businesses.length} />
+      <ProgressBar value={local.collected} max={local.total} />
 
       <div className="segmented">
         {SUB_TABS.map((t) => (
@@ -111,6 +135,10 @@ export function CollectionPage() {
 
       {subTab === "Rewards" && (
         <div className="reward-wallet">
+          <p className="reward-wallet__intro">
+            Every check-in earns points. Spend them here, then show the shop your pass to confirm.
+            <span className="reward-wallet__note">Sample rewards for the pilot — not offered by these businesses yet.</span>
+          </p>
           <section>
             <h2>Unlocked with collection</h2>
             <ul className="reward-list">
@@ -124,15 +152,10 @@ export function CollectionPage() {
                 const eligible = canRedeem(b.id);
                 return (
                   <li key={b.id} className={`reward-card${redeemed ? " reward-card--redeemed" : ""}`}>
-                    <PlaceholderImage
-                      categoryGroup={b.categoryGroup}
-                      rawCategory={b.category}
-                      className="reward-card__image"
-                      alt={`${b.name} category icon`}
-                    />
+                    <BusinessLogo business={b} className="reward-card__image" />
                     <div className="reward-card__body">
                       <strong>
-                        {reward.title} <span className="example-tag">Example</span>
+                        {reward.title}
                       </strong>
                       <span>{b.name}</span>
                       <span className="reward-card__cost">Free with collection</span>
@@ -162,15 +185,10 @@ export function CollectionPage() {
                 const pointsShort = Math.max(reward.pointsCost - pointsBalance, 0);
                 return (
                   <li key={b.id} className={`reward-card${redeemed ? " reward-card--redeemed" : ""}`}>
-                    <PlaceholderImage
-                      categoryGroup={b.categoryGroup}
-                      rawCategory={b.category}
-                      className="reward-card__image"
-                      alt={`${b.name} category icon`}
-                    />
+                    <BusinessLogo business={b} className="reward-card__image" />
                     <div className="reward-card__body">
                       <strong>
-                        {reward.title} <span className="example-tag">Example</span>
+                        {reward.title}
                       </strong>
                       <span>{b.name}</span>
                       <span className="reward-card__cost">
@@ -192,15 +210,22 @@ export function CollectionPage() {
 
       {subTab === "Badges" && (
         <ul className="badge-grid">
-          {badges.map((badge) => {
+          {sortedBadges.map((badge) => {
             const earned = earnedBadgeIds.includes(badge.id);
             const business = businesses.find((b) => b.id === badge.associatedBusinessId);
-            const Icon = business ? CATEGORY_ICON_BY_RAW_CATEGORY[business.category] : StarIcon;
+            const Icon = business
+              ? CATEGORY_ICON_BY_RAW_CATEGORY[business.category]
+              : badge.neighborhoodId
+                ? MapPinIcon
+                : StarIcon;
             const progress = earned
               ? null
-              : badgeProgress(badge.id, collectedBusinessIds.length, businesses.length, collectedBusinesses);
+              : badgeProgress(badge.id, collectedBusinesses, byNeighborhood[DEFAULT_NEIGHBORHOOD_ID]?.total ?? 0);
             return (
-              <li key={badge.id} className={earned ? "badge-tile badge-tile--earned" : "badge-tile"}>
+              <li
+                key={badge.id}
+                className={`badge-tile${earned ? " badge-tile--earned" : ""}${badge.type === "milestone" ? " badge-tile--milestone" : ""}`}
+              >
                 <span className="badge-tile__icon">
                   {earned ? Icon ? <Icon /> : <StarIcon /> : <LockIcon />}
                 </span>
