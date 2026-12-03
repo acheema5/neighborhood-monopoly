@@ -51,6 +51,12 @@ const milestoneBadges: Badge[] = [
     type: "milestone",
   },
   {
+    id: "early-supporter",
+    title: "Early Supporter",
+    description: "Collect a business that just joined Neighborhood Monopoly.",
+    type: "milestone",
+  },
+  {
     id: slugify("Neighborhood Hopper"),
     title: "Neighborhood Hopper",
     description: "Collect properties in 3 different neighborhoods.",

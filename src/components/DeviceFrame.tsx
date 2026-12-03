@@ -47,7 +47,18 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const dark = pathname === "/" || pathname.startsWith("/merchant");
+  const dark = pathname === "/";
+
+  // The merchant portal is a web dashboard: on a laptop it uses the full window instead of the phone frame.
+  if (pathname.startsWith("/merchant")) {
+    return (
+      <div className="web-app">
+        {children}
+        <div id="overlay-root" />
+        <Toaster />
+      </div>
+    );
+  }
 
   return (
     <div className="device">

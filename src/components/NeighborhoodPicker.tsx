@@ -4,6 +4,7 @@ import { latLngBounds } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { neighborhoods } from "../data/neighborhoods";
 import { businesses } from "../data/businesses";
+import { useBusinesses } from "../hooks/useBusinesses";
 import type { Neighborhood } from "../data/types";
 import { useNeighborhoodProgress } from "../hooks/useBusinesses";
 import { ChevronRightIcon, SearchIcon } from "./icons";
@@ -85,6 +86,7 @@ export function NeighborhoodPicker({ onSelect, currentId, showProgress = false, 
   const [query, setQuery] = useState("");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const { byNeighborhood } = useNeighborhoodProgress();
+  const allBusinesses = useBusinesses();
   const preview = neighborhoods.find((n) => n.id === previewId) ?? null;
 
   const results = useMemo(() => {
@@ -156,7 +158,7 @@ export function NeighborhoodPicker({ onSelect, currentId, showProgress = false, 
           >
             <BaseTiles />
             <FlyToPreview preview={preview} />
-            {businesses.map((b) => (
+            {allBusinesses.map((b) => (
               <CircleMarker
                 key={b.id}
                 center={[b.mapPosition.lat, b.mapPosition.lng]}

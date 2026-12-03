@@ -46,6 +46,29 @@ export interface Business {
   reward: BusinessReward;
 }
 
+/** A business a merchant registered in the portal (persisted in the store, built like the NYC businesses). */
+export interface RegisteredBusiness {
+  id: string;
+  neighborhoodId: string;
+  name: string;
+  category: string;
+  address: string;
+  description: string;
+  lat: number;
+  lng: number;
+  createdAt: number;
+}
+
+export type ActivityType = "discovered" | "checked_in" | "bonus" | "redeem_requested" | "redeem_confirmed";
+
+/** A resident action, tracked as it happens so the merchant dashboard reports real (prototype) events. */
+export interface ActivityEntry {
+  type: ActivityType;
+  businessId: string;
+  timestamp: number;
+  detail?: string;
+}
+
 export interface NeighborhoodEvent {
   id: string;
   title: string;

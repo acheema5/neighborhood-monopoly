@@ -1,69 +1,129 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useBusinesses } from "../hooks/useBusinesses";
-import { getNeighborhood } from "../data/neighborhoods";
-import { ArrowLeftIcon, SearchIcon } from "../components/icons";
+import { getNeighborhood, neighborhoods } from "../data/neighborhoods";
+import { useAppStore } from "../store/useAppStore";
+import { ArrowLeftIcon, ChevronRightIcon, SearchIcon, StorefrontIcon } from "../components/icons";
 import { BusinessLogo } from "../components/BusinessLogo";
 
-export function MerchantClaimPage() {
-  const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const neighborhood = getNeighborhood(params.get("neighborhood") ?? undefined);
-  const allBusinesses = useBusinesses();
-  const businesses = useMemo(
-    () => allBusinesses.filter((b) => b.neighborhoodId === neighborhood.id),
-    [allBusinesses, neighborhood.id],
-  );
-  const [query, setQuery] = useState("");
+const PREVIEW_LIMIT = 8;
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return businesses;
-    return businesses.filter(
-      (b) => b.name.toLowerCase().includes(q) || b.address.toLowerCase().includes(q),
+export function MerchantClaimPage() {
+  const [params, setParams] = useSearchParams();
+  const businesses = useBusinesses();
+  const merchantBusinessIds = useAppStore((s) => s.merchantBusinessIds);
+  const [query, setQuery] = useState(params.get("q") ?? "");
+  const [hoodFilter, setHoodFilter] = useState(params.get("neighborhood") ?? "all");
+
+  const q = query.trim().toLowerCase();
+  const results = useMemo(
+    () =>
+      businesses
+        .filter((b) => hoodFilter === "all" || b.neighborhoodId === hoodFilter)
+        .filter(
+          (b) =>
+            !q ||
+            b.name.toLowerCase().includes(q) ||
+            b.address.toLowerCase().includes(q) ||
+            b.category.toLowerCase().includes(q),
+        )
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [businesses, hoodFilter, q],
+  );
+  const shown = q || hoodFilter !== "all" ? results : results.slice(0, PREVIEW_LIMIT);
+
+  function updateQuery(value: string) {
+    setQuery(value);
+    setParams(
+      (p) => {
+        if (value) p.set("q", value);
+        else p.delete("q");
+        return p;
+      },
+      { replace: true },
     );
-  }, [businesses, query]);
+  }
+
+  const registerLink = `/merchant/register?${new URLSearchParams({
+    ...(query.trim() ? { name: query.trim() } : {}),
+    ...(hoodFilter !== "all" ? { neighborhood: hoodFilter } : {}),
+  })}`;
 
   return (
-    <div className="merchant-page">
-      <Link to="/merchant" className="merchant-dashboard__switch">
-        <ArrowLeftIcon /> {neighborhood.name} · Change neighborhood
-      </Link>
-
-      <h1>Claim your business</h1>
-      <p>
-        {businesses.length} businesses in {neighborhood.name}. Search by name or address to claim your listing.
-      </p>
-
-      <div className="explore-page__search-wrap">
-        <SearchIcon />
-        <input
-          type="search"
-          className="explore-page__search"
-          placeholder="Search by name or address"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+    <div className="m-flow">
+      <div className="m-flow__top">
+        <Link to="/merchant" className="m-back">
+          <ArrowLeftIcon /> Merchant home
+        </Link>
       </div>
 
-      <ul className="merchant-picker-list">
-        {results.length === 0 && <li className="merchant-page__empty">No matching businesses found.</li>}
-        {results.map((business) => (
-          <li key={business.id}>
-            <div className="merchant-picker-row">
-              <BusinessLogo business={business} className="merchant-picker-row__image" />
-              <div className="merchant-picker-row__body">
-                <span className="business-card__category">{business.category}</span>
-                <strong>{business.name}</strong>
-                <span className="merchant-picker-row__address">{business.address}</span>
-              </div>
-              <button type="button" onClick={() => navigate(`/merchant/${business.id}`)}>
-                Claim this listing
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <section className="m-card m-flow__card">
+        <h1>Find your business</h1>
+        <p className="m-lede">
+          We've already mapped {businesses.length} local businesses across {neighborhoods.length} neighborhoods. Search
+          for yours to claim it.
+        </p>
+
+        <div className="m-search">
+          <label className="m-search__input">
+            <SearchIcon />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => updateQuery(e.target.value)}
+              placeholder="Business name, street or category"
+              aria-label="Search businesses"
+              autoFocus
+            />
+          </label>
+          <select value={hoodFilter} onChange={(e) => setHoodFilter(e.target.value)} aria-label="Neighborhood">
+            <option value="all">All neighborhoods</option>
+            {neighborhoods.map((n) => (
+              <option key={n.id} value={n.id}>
+                {n.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {!q && hoodFilter === "all" && <p className="m-hint">A few listings to start. Type to search everywhere.</p>}
+
+        <ul className="m-results">
+          {shown.map((b) => {
+            const mine = merchantBusinessIds.includes(b.id);
+            return (
+              <li key={b.id}>
+                <Link to={mine ? `/merchant/${b.id}` : `/merchant/claim/${b.id}`} className="m-result">
+                  <BusinessLogo business={b} className="m-result__logo" />
+                  <span className="m-result__body">
+                    <strong>{b.name}</strong>
+                    <small>
+                      {b.category} · {b.address.split(",")[0]} · {getNeighborhood(b.neighborhoodId).name}
+                    </small>
+                  </span>
+                  <span className={`m-result__action${mine ? " m-result__action--mine" : ""}`}>
+                    {mine ? "Open dashboard" : "Claim"}
+                    <ChevronRightIcon />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {q && results.length === 0 && <p className="m-hint">No listings match “{query.trim()}”.</p>}
+
+        <Link to={registerLink} className={`m-register-cta${q && results.length === 0 ? " m-register-cta--prominent" : ""}`}>
+          <span className="m-entry__icon">
+            <StorefrontIcon />
+          </span>
+          <span>
+            <strong>{q ? `Don't see “${query.trim()}”?` : "Not on the map yet?"}</strong>
+            <small>Register it as a new business. It takes about two minutes.</small>
+          </span>
+          <ChevronRightIcon />
+        </Link>
+      </section>
     </div>
   );
 }

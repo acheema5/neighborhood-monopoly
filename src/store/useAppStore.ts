@@ -1,10 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { businesses } from "../data/businesses";
+import { buildRegisteredBusiness, businesses } from "../data/businesses";
 import { badges } from "../data/badges";
 import { playerSeed } from "../data/player";
 import { DEFAULT_NEIGHBORHOOD_ID } from "../data/neighborhoods";
-import type { BusinessReward, CatalogItem } from "../data/types";
+import type { ActivityEntry, ActivityType, Business, BusinessReward, CatalogItem, RegisteredBusiness } from "../data/types";
 
 export interface VisitLogEntry {
   businessId: string;
@@ -41,6 +41,14 @@ interface AppState {
   pilotFeedback: PilotFeedback;
   /** The storefront photo taken at each check-in (small JPEG data URLs). */
   checkInPhotos: Record<string, string>;
+  /** Businesses created through the merchant portal's registration flow. */
+  registeredBusinesses: RegisteredBusiness[];
+  /** Businesses this merchant has registered or claimed, most recent first. */
+  merchantBusinessIds: string[];
+  /** Storefront photo or logo a merchant uploaded for their listing. */
+  businessPhotos: Record<string, string>;
+  merchantChecklist: Record<string, { dismissed?: boolean; previewed?: boolean }>;
+  activityLog: ActivityEntry[];
 
   setSelectedNeighborhood: (neighborhoodId: string) => void;
   checkInBusiness: (businessId: string, photo?: string) => void;
@@ -58,8 +66,27 @@ interface AppState {
   updateReward: (businessId: string, reward: BusinessReward) => void;
   setRewardEnabled: (businessId: string, enabled: boolean) => void;
   setPilotFeedback: (patch: Partial<PilotFeedback>) => void;
+  registerBusiness: (business: RegisteredBusiness) => void;
+  addMerchantBusiness: (businessId: string) => void;
+  setBusinessPhoto: (businessId: string, photo: string | null) => void;
+  markStorefrontPreviewed: (businessId: string) => void;
+  dismissChecklist: (businessId: string) => void;
   resetDemo: () => void;
 }
+
+// Seed businesses plus anything registered in the portal; cached per registeredBusinesses array.
+let cachedRegistered: RegisteredBusiness[] | null = null;
+let cachedAll: Business[] = businesses;
+export function allBusinesses(registered: RegisteredBusiness[]): Business[] {
+  if (registered !== cachedRegistered) {
+    cachedRegistered = registered;
+    cachedAll = [...businesses, ...registered.map(buildRegisteredBusiness)];
+  }
+  return cachedAll;
+}
+
+const activity = (log: ActivityEntry[], type: ActivityType, businessId: string, detail?: string): ActivityEntry[] =>
+  [...log, { type, businessId, timestamp: Date.now(), ...(detail ? { detail } : {}) }].slice(-200);
 
 function buildInitialState() {
   const collectedBusinessIds = [...playerSeed.initialCollectedBusinessIds];
@@ -67,10 +94,10 @@ function buildInitialState() {
     businessId,
     timestamp: Date.now(),
   }));
-  const earnedBadgeIds = evaluateGlobalBadges({
-    collectedBusinessIds,
-    earnedBadgeIds: [...playerSeed.badgeIds],
-  });
+  const earnedBadgeIds = evaluateGlobalBadges(
+    { collectedBusinessIds, earnedBadgeIds: [...playerSeed.badgeIds] },
+    businesses,
+  );
 
   return {
     selectedNeighborhoodId: DEFAULT_NEIGHBORHOOD_ID,
@@ -88,15 +115,20 @@ function buildInitialState() {
     rewardOverrides: {} as Record<string, BusinessReward>,
     pilotFeedback: { discoveredNewPlace: null, wouldExploreAgain: null } as PilotFeedback,
     checkInPhotos: {} as Record<string, string>,
+    registeredBusinesses: [] as RegisteredBusiness[],
+    merchantBusinessIds: [] as string[],
+    businessPhotos: {} as Record<string, string>,
+    merchantChecklist: {} as Record<string, { dismissed?: boolean; previewed?: boolean }>,
+    activityLog: [] as ActivityEntry[],
   };
 }
 
-function evaluateGlobalBadges(state: {
-  collectedBusinessIds: string[];
-  earnedBadgeIds: string[];
-}): string[] {
+function evaluateGlobalBadges(
+  state: { collectedBusinessIds: string[]; earnedBadgeIds: string[] },
+  list: Business[],
+): string[] {
   const earned = new Set(state.earnedBadgeIds);
-  const collected = businesses.filter((b) => state.collectedBusinessIds.includes(b.id));
+  const collected = list.filter((b) => state.collectedBusinessIds.includes(b.id));
 
   if (collected.length >= 3) earned.add("block-explorer");
   const pilot = businesses.filter((b) => b.neighborhoodId === DEFAULT_NEIGHBORHOOD_ID);
@@ -109,6 +141,8 @@ function evaluateGlobalBadges(state: {
 
   for (const business of collected) {
     earned.add(business.badgeId);
+    // Newly registered businesses still count toward their neighborhood's badge.
+    earned.add(`${business.neighborhoodId}-explorer`);
   }
 
   return badges.filter((b) => earned.has(b.id)).map((b) => b.id);
@@ -124,27 +158,30 @@ export const useAppStore = create<AppState>()(
       checkInBusiness: (businessId, photo) => {
         if (get().collectedBusinessIds.includes(businessId)) return;
 
-        const business = businesses.find((b) => b.id === businessId);
+        const list = allBusinesses(get().registeredBusinesses);
+        const business = list.find((b) => b.id === businessId);
         if (!business) return;
 
         const collectedBusinessIds = [...get().collectedBusinessIds, businessId];
         const pointsBalance =
           get().pointsBalance + business.checkInTask.points + business.unlockPointsBonus;
-        const earnedBadgeIds = evaluateGlobalBadges({
-          collectedBusinessIds,
-          earnedBadgeIds: get().earnedBadgeIds,
-        });
+        const earnedBadgeIds = evaluateGlobalBadges(
+          { collectedBusinessIds, earnedBadgeIds: get().earnedBadgeIds },
+          list,
+        );
         const visitLog = [...get().visitLog, { businessId, timestamp: Date.now() }];
 
         const checkInPhotos = photo ? { ...get().checkInPhotos, [businessId]: photo } : get().checkInPhotos;
 
-        set({ collectedBusinessIds, pointsBalance, earnedBadgeIds, visitLog, checkInPhotos });
+        const activityLog = activity(get().activityLog, "checked_in", businessId);
+
+        set({ collectedBusinessIds, pointsBalance, earnedBadgeIds, visitLog, checkInPhotos, activityLog });
       },
 
       isCollected: (businessId) => get().collectedBusinessIds.includes(businessId),
 
       completeBonusTask: (businessId, taskId) => {
-        const business = businesses.find((b) => b.id === businessId);
+        const business = allBusinesses(get().registeredBusinesses).find((b) => b.id === businessId);
         const task = business?.bonusTasks.find((t) => t.id === taskId);
         if (!business || !task) return;
 
@@ -157,6 +194,7 @@ export const useAppStore = create<AppState>()(
             [businessId]: [...existing, taskId],
           },
           pointsBalance: get().pointsBalance + task.points,
+          activityLog: activity(get().activityLog, "bonus", businessId, task.label),
         });
       },
 
@@ -175,11 +213,11 @@ export const useAppStore = create<AppState>()(
       getEffectiveReward: (businessId) => {
         const override = get().rewardOverrides[businessId];
         if (override) return override;
-        return businesses.find((b) => b.id === businessId)?.reward;
+        return allBusinesses(get().registeredBusinesses).find((b) => b.id === businessId)?.reward;
       },
 
       canRedeem: (businessId) => {
-        const business = businesses.find((b) => b.id === businessId);
+        const business = allBusinesses(get().registeredBusinesses).find((b) => b.id === businessId);
         if (!business) return false;
         if (!get().isCollected(businessId)) return false;
         if (get().redeemedRewardBusinessIds.includes(businessId)) return false;
@@ -194,6 +232,7 @@ export const useAppStore = create<AppState>()(
         if (!get().canRedeem(businessId)) return;
         set({
           pendingRedemptionBusinessIds: [...get().pendingRedemptionBusinessIds, businessId],
+          activityLog: activity(get().activityLog, "redeem_requested", businessId, get().getEffectiveReward(businessId)?.title),
         });
       },
 
@@ -208,6 +247,7 @@ export const useAppStore = create<AppState>()(
           pendingRedemptionBusinessIds: get().pendingRedemptionBusinessIds.filter(
             (id) => id !== businessId,
           ),
+          activityLog: activity(get().activityLog, "redeem_confirmed", businessId, reward.title),
         });
       },
 
@@ -216,6 +256,7 @@ export const useAppStore = create<AppState>()(
         if (get().isCollected(businessId)) return;
         set({
           discoveryViewedBusinessIds: [...get().discoveryViewedBusinessIds, businessId],
+          activityLog: activity(get().activityLog, "discovered", businessId),
         });
       },
 
@@ -254,6 +295,36 @@ export const useAppStore = create<AppState>()(
 
       setPilotFeedback: (patch) => {
         set({ pilotFeedback: { ...get().pilotFeedback, ...patch } });
+      },
+
+      registerBusiness: (business) => {
+        set({ registeredBusinesses: [...get().registeredBusinesses.filter((b) => b.id !== business.id), business] });
+      },
+
+      addMerchantBusiness: (businessId) => {
+        set({ merchantBusinessIds: [businessId, ...get().merchantBusinessIds.filter((id) => id !== businessId)] });
+      },
+
+      setBusinessPhoto: (businessId, photo) => {
+        const businessPhotos = { ...get().businessPhotos };
+        if (photo) businessPhotos[businessId] = photo;
+        else delete businessPhotos[businessId];
+        set({ businessPhotos });
+      },
+
+      markStorefrontPreviewed: (businessId) => {
+        const current = get().merchantChecklist[businessId];
+        if (current?.previewed) return;
+        set({ merchantChecklist: { ...get().merchantChecklist, [businessId]: { ...current, previewed: true } } });
+      },
+
+      dismissChecklist: (businessId) => {
+        set({
+          merchantChecklist: {
+            ...get().merchantChecklist,
+            [businessId]: { ...get().merchantChecklist[businessId], dismissed: true },
+          },
+        });
       },
 
       resetDemo: () => set({ ...buildInitialState() }),

@@ -3,7 +3,6 @@ import type { FormEvent } from "react";
 import { useParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
-import { MerchantBackLink } from "../components/MerchantBackLink";
 import { toast } from "../components/toast";
 import type { CatalogItem } from "../data/types";
 
@@ -62,13 +61,16 @@ export function MerchantMenuPage() {
   }
 
   return (
-    <div className="merchant-page">
-      <MerchantBackLink businessId={business.id} businessName={business.name} />
+    <div className="m-page">
+      <header className="m-page__header">
+        <div>
+          <h1>Menu</h1>
+          <p className="m-lede">What residents see under your {business.catalogLabel.replace(/^Sample /, "").toLowerCase()}.</p>
+        </div>
+      </header>
 
-      <h1>Menu</h1>
-
-      <h2>Add a menu item</h2>
-      <form className="merchant-page__form" onSubmit={handleAddItem}>
+      <form className="m-card merchant-page__form m-menu-form" onSubmit={handleAddItem}>
+        <h2 className="m-card__title">Add an item</h2>
         <input
           type="text"
           placeholder="Item name"

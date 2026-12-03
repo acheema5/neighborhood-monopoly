@@ -10,7 +10,7 @@ import { BonusActivities } from "../components/BonusActivities";
 import { UnlockModal } from "../components/UnlockModal";
 import { RedeemConfirmModal } from "../components/RedeemConfirmModal";
 import { VisitConfirmModal } from "../components/VisitConfirmModal";
-import { StorefrontArt } from "../components/StorefrontArt";
+import { BusinessImage } from "../components/BusinessImage";
 import { toast } from "../components/toast";
 import {
   ArrowLeftIcon,
@@ -42,6 +42,9 @@ export function BusinessDetailPage() {
   const reward = useAppStore((s) => (business ? s.getEffectiveReward(business.id) : undefined));
   const checkInBusiness = useAppStore((s) => s.checkInBusiness);
   const logDiscoveryView = useAppStore((s) => s.logDiscoveryView);
+  const merchantReward = useAppStore((s) =>
+    business ? !!s.rewardOverrides[business.id] || s.registeredBusinesses.some((r) => r.id === business.id) : false,
+  );
   const checkInPhoto = useAppStore((s) => (business ? s.checkInPhotos[business.id] : undefined));
   const visitedAt = useAppStore((s) =>
     business ? s.visitLog.find((v) => v.businessId === business.id)?.timestamp : undefined,
@@ -106,7 +109,7 @@ export function BusinessDetailPage() {
   return (
     <div className="detail">
       <div className="detail__hero">
-        <StorefrontArt business={business} className="detail__art" />
+        <BusinessImage business={business} className="detail__art" />
         <div className="detail__hero-bar">
           <button type="button" className="detail__round" onClick={() => navigate(-1)} aria-label="Back">
             <ArrowLeftIcon />
@@ -129,7 +132,7 @@ export function BusinessDetailPage() {
         </span>
         <h1 className="detail__title">{business.name}</h1>
         <p className="detail__address">
-          <MapPinIcon /> {business.address.replace(/, New York, NY \d+$/, "")}
+          <MapPinIcon /> {business.address.replace(/, New York, NY( \d+)?$/, "")}
         </p>
 
         <div className="detail__actions">
@@ -192,7 +195,7 @@ export function BusinessDetailPage() {
               <div>
                 <span className="reward-preview-card__eyebrow">
                   {reward!.instant ? "Reward · unlocked on collection" : "Reward · redeem with points"}
-                  <span className="example-tag">Sample</span>
+                  {!merchantReward && <span className="example-tag">Sample</span>}
                 </span>
                 <strong>{reward!.title}</strong>
               </div>

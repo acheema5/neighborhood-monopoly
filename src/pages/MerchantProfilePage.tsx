@@ -3,14 +3,16 @@ import type { FormEvent } from "react";
 import { useParams } from "react-router-dom";
 import { useBusiness } from "../hooks/useBusinesses";
 import { useAppStore } from "../store/useAppStore";
-import { MerchantBackLink } from "../components/MerchantBackLink";
 import { toast } from "../components/toast";
 import { CheckIcon } from "../components/icons";
+import { PhotoField } from "../components/PhotoField";
 
 export function MerchantProfilePage() {
   const { businessId } = useParams();
   const business = useBusiness(businessId);
   const updateBusinessProfile = useAppStore((s) => s.updateBusinessProfile);
+  const photo = useAppStore((s) => (businessId ? s.businessPhotos[businessId] ?? null : null));
+  const setBusinessPhoto = useAppStore((s) => s.setBusinessPhoto);
 
   const [profileName, setProfileName] = useState(() => business?.name ?? "");
   const [profileCategory, setProfileCategory] = useState(() => business?.category ?? "");
@@ -36,13 +38,25 @@ export function MerchantProfilePage() {
   }
 
   return (
-    <div className="merchant-page">
-      <MerchantBackLink businessId={business.id} businessName={business.name} />
+    <div className="m-page">
+      <header className="m-page__header">
+        <div>
+          <h1>Business profile</h1>
+          <p className="m-lede">Changes here update your listing for residents immediately.</p>
+        </div>
+      </header>
 
-      <h1>Business profile</h1>
-      <p>Changes here update the consumer-facing listing immediately.</p>
+      <section className="m-card">
+        <PhotoField
+          value={photo}
+          onChange={(p) => {
+            setBusinessPhoto(business.id, p);
+            toast(p ? "Photo added · live for residents" : "Photo removed");
+          }}
+        />
+      </section>
 
-      <form className="merchant-page__form" onSubmit={handleSaveProfile}>
+      <form className="m-card merchant-page__form" onSubmit={handleSaveProfile}>
         <label className="merchant-page__field">
           <span>Business name</span>
           <input type="text" value={profileName} onChange={(e) => setProfileName(e.target.value)} />
@@ -69,7 +83,6 @@ export function MerchantProfilePage() {
           <p className="merchant-page__success">
             <CheckIcon /> Saved — the consumer listing is up to date.
           </p>
-          <MerchantBackLink businessId={business.id} businessName={business.name} variant="button" />
         </div>
       )}
     </div>

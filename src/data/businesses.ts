@@ -1,4 +1,4 @@
-import type { Business, BusinessTask, CatalogItem } from "./types";
+import type { Business, BusinessTask, CatalogItem, RegisteredBusiness } from "./types";
 import seed from "./eastVillageSeed.json";
 import nyc from "./nyc/businesses.json";
 import { neighborhoods } from "./neighborhoods";
@@ -96,6 +96,35 @@ const neighborhoodBusinesses: Business[] = nyc.businesses.map((b, i): Business =
 });
 
 export const businesses: Business[] = [...eastVillageBusinesses, ...neighborhoodBusinesses];
+
+/** Category templates exposed for the merchant portal (category list, suggested reward items). */
+export const BUSINESS_CATEGORIES = Object.keys(TEMPLATES).sort();
+export const sampleItemsFor = (category: string) => (TEMPLATES[category] ?? TEMPLATES.Restaurant).items.map(([name]) => name);
+
+/** Turns a merchant registration into a full Business that the resident app, map and game logic use as-is. */
+export function buildRegisteredBusiness(r: RegisteredBusiness): Business {
+  const template = TEMPLATES[r.category] ?? TEMPLATES.Restaurant;
+  return {
+    id: r.id,
+    neighborhoodId: r.neighborhoodId,
+    name: r.name,
+    category: r.category,
+    categoryGroup: CATEGORY_GROUP_BY_RAW_CATEGORY[r.category] ?? "Food & Drink",
+    address: r.address,
+    description: r.description,
+    dataStatus: "Registered by the business owner in the merchant portal.",
+    mapPosition: { lat: r.lat, lng: r.lng },
+    catalogLabel: template.label,
+    catalog: template.items.map(([name, priceUSD], j) => ({ id: `${r.id}-${j + 1}`, name, priceUSD, isMock: true })),
+    checkInTask: CHECK_IN_TASK,
+    bonusTasks: [DISCOVER_TASK],
+    unlockPointsBonus: 150,
+    badgeId: "early-supporter",
+    badgeTitle: "Early Supporter",
+    // No reward until the merchant creates one; the store's reward override supplies it.
+    reward: { title: "", pointsCost: 0, mockOnly: true, enabled: false },
+  };
+}
 
 export function businessesIn(neighborhoodId: string, list: Business[] = businesses): Business[] {
   return list.filter((b) => b.neighborhoodId === neighborhoodId);

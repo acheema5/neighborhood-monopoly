@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Business } from "../data/types";
 import { useAppStore } from "../store/useAppStore";
-import { StorefrontArt } from "./StorefrontArt";
+import { BusinessImage } from "./BusinessImage";
 import { CheckIcon, StarIcon, TagIcon } from "./icons";
 import { BusinessLogo } from "./BusinessLogo";
 
@@ -18,7 +18,7 @@ export function BusinessPreviewCard({ business, selected }: { business: Business
       className={`place-card${selected ? " place-card--selected" : ""}${isCollected ? " place-card--collected" : ""}`}
     >
       <span className="place-card__art-wrap">
-        <StorefrontArt business={business} hideSign className="place-card__art" />
+        <BusinessImage business={business} hideSign className="place-card__art" />
         <BusinessLogo business={business} className="place-card__logo" />
         {isCollected && (
           <span className="place-card__stamp" aria-label="Collected">

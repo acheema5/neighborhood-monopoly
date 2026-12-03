@@ -90,17 +90,30 @@ A consumer-oriented explorer profile: identity, stat row (properties / points / 
 
 ## 7. Merchant experience
 
-Accessible from Profile → "I am a merchant", with its own shell (dark header, "Merchant Portal" label, exit back to the resident app) and a wider responsive layout on desktop.
+"Neighborhood Monopoly for Business" lives at `/merchant`, reached from the landing page or Profile → "I am a merchant". On a laptop it is a full-width web dashboard (outside the resident phone frame); on a phone it is a responsive single column.
 
-**Onboarding:** Select neighborhood (East Village, available by default) → search and claim a business listing → merchant dashboard. All claim/verification language is explicitly labeled as simulated — no real ownership check occurs.
+**Landing page** — benefits (get discovered, turn visits into regulars, see what's working), how it works in three steps, and three entry points: **Register my business**, **Claim an existing listing**, **Go to my dashboard**.
 
-**Dashboard tabs**, scoped to the claimed business:
+**Register a new business** (`/merchant/register`, three steps):
 
-- **Profile** — edit name, category, address, description; **Save Profile** writes to shared Zustand state, shows a success confirmation, and is immediately reflected on the resident-facing business detail page (and survives refresh via persistence).
-- **Menu** — add, edit, and delete catalog items.
-- **Offers** — edit the reward title, points cost, and instant/points-based type; an enable/disable toggle controls whether the offer appears to residents at all.
-- **Redemptions** — see a resident's pending reward request and confirm it; confirming updates the resident's reward wallet and reward history. A business can't have a reward double-confirmed — the request/confirm/redeemed states are mutually exclusive in the shared store.
-- **Reports** — simulated check-ins, whether the property has been collected, and reward redemption counts. Explicitly labeled as simulated in-app activity, not verified physical visits or point-of-sale data.
+1. *Your business* — name, category, neighborhood, street address, short description, optional storefront photo/logo, and a map pin (tap or drag, or **Find my address** for a single OpenStreetMap lookup). Typing a name or address that matches an existing listing suggests claiming it instead.
+2. *First reward* — templates (first-visit reward, free item with purchase, percentage off, dollars off, loyalty reward, or write your own), instant vs. points explained in plain language, and a live preview of what residents see. Skippable.
+3. *Preview & publish* — the actual Explore card and storefront page, a review list with edit links, then **Publish** → dashboard.
+
+Registered businesses are stored in the shared Zustand store and built exactly like the NYC businesses, so they appear on the map, in search, in the neighborhood list and collection, and work with check-in, badges (Early Supporter + the neighborhood badge) and redemption.
+
+**Claim an existing listing** (`/merchant/claim`) — search all 128 businesses without choosing a neighborhood first (optional neighborhood filter). If nothing matches, a prominent link registers it as a new business using the search text. Claiming goes to *Confirm your listing* (edit details, add a photo) → optional first reward → dashboard.
+
+**Dashboard** (`/merchant/:businessId`, sidebar on desktop, pill navigation on phones):
+
+- Welcome banner after publishing/claiming and a dismissible **Get set up** checklist (complete profile, add a storefront photo, create your first reward, preview your storefront).
+- **Redemption waiting** — pending requests appear right on the dashboard; the merchant types the code from the resident's pass and can only confirm when it matches.
+- **Customer engagement** — discoveries, check-ins, rewards redeemed, pending. Labeled *Prototype data*: they come from tracked resident actions on this device, not verified customer visits.
+- **Your offer** (active / sample / paused) and **Recent activity** (discoveries, photo check-ins with the photo, bonus activities, redemption requests and confirmations).
+- **View my storefront** opens the resident business page.
+- Sections: Business profile (incl. photo), Menu, Offers (same reward builder), Redemptions, Reports (event counts + full activity log).
+
+Rewards a merchant sets are shown to residents without the "Sample" tag; seed rewards on unclaimed listings keep it. **Reset progress** clears registered businesses, claims, photos, activity and all merchant edits.
 
 ## 8. Shared application state
 
@@ -137,12 +150,12 @@ Before presenting: Profile → Settings → **Reset progress** so everything sta
 6. **Redeem** — In Rewards, tap **Redeem** on the Coffee Project reward → **Request redemption**. A live pass appears with a code (e.g. NM-KALU) and a ticking clock for the counter; the reward reads "Pending" until the shop confirms.
 7. **Another neighborhood** — Tap the neighborhood name at the top of Explore → **Chinatown**. The map flies there; collect **Nom Wah Tea Parlor**. The success screen shows the Chinatown Explorer badge and "1 of 7 in Chinatown". Profile → My NYC now lists both neighborhoods.
 8. **Events** — Open Events: the Coffee Crawl shows 2 / 3 collected with Coffee Project and La Cabra checked off.
-9. **Switch to the merchant portal** — Profile → **I am a merchant** → East Village → claim **Coffee Project New York**.
-   - **Business profile:** edit the description, **Save profile**.
-   - **Offers:** show the enable toggle and editable offer.
-   - **Redemptions:** the same code appears on the pending request — **Confirm redemption**.
-   - **Reports:** check-ins, collected status, and the confirmed redemption.
-10. **Close the loop** — Exit the portal (top-left arrow) and open Coffee Project again: the new description is live and the reward reads **Redeemed**. Profile → Reward history lists it.
+9. **Merchant side** — Profile → **I am a merchant** opens the merchant landing page (full-width on a laptop).
+   - **Register my business**: type "Veselka" to show the duplicate check (suggests claiming), then register a new shop. Pick a category, address and **Find my address**, add a photo → choose a reward template (e.g. 15% off) and point at the live preview → **Publish**. The dashboard opens with the setup checklist.
+   - **View my storefront** → the new shop is live in the resident app; check in, and it appears in Explore and Collection.
+   - Back on the dashboard: the check-in shows in Recent activity. Request its reward as a resident, then type the pass code into **Redemption waiting** to confirm.
+   - **Claim an existing listing**: search "coffee" across all neighborhoods → claim **Coffee Project New York** → confirm details → set a first-visit reward.
+10. **Close the loop** — Tap **Resident app** and open the business again: edits and the merchant's own reward are live (no "Sample" tag), and confirmed rewards read **Redeemed** in Profile → Reward history.
 
 ## 11. Definition of done
 

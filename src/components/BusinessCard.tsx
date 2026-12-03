@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Business } from "../data/types";
 import { useAppStore } from "../store/useAppStore";
-import { StorefrontArt } from "./StorefrontArt";
+import { BusinessImage } from "./BusinessImage";
 import { CheckIcon } from "./icons";
 import { BusinessLogo } from "./BusinessLogo";
 
@@ -14,7 +14,7 @@ export function BusinessCard({ business, index }: { business: Business; index?: 
       className={`collectible-card${isCollected ? " collectible-card--collected" : ""}`}
     >
       <div className="collectible-card__image-wrap">
-        <StorefrontArt business={business} hideSign className="collectible-card__image" />
+        <BusinessImage business={business} hideSign className="collectible-card__image" />
         {isCollected && (
           <span className="collectible-card__stamp" aria-label="Collected">
             <CheckIcon />

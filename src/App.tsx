@@ -10,8 +10,12 @@ import { BusinessDetailPage } from "./pages/BusinessDetailPage";
 import { CollectionPage } from "./pages/CollectionPage";
 import { EventsPage } from "./pages/EventsPage";
 import { ProfilePage } from "./pages/ProfilePage";
-import { MerchantNeighborhoodPage } from "./pages/MerchantNeighborhoodPage";
+import { MerchantBusinessLayout } from "./components/MerchantBusinessLayout";
+import { MerchantLandingPage } from "./pages/MerchantLandingPage";
+import { MerchantRegisterPage } from "./pages/MerchantRegisterPage";
 import { MerchantClaimPage } from "./pages/MerchantClaimPage";
+import { MerchantClaimConfirmPage } from "./pages/MerchantClaimConfirmPage";
+import { MerchantDashboardsPage } from "./pages/MerchantDashboardsPage";
 import { MerchantOverviewPage } from "./pages/MerchantOverviewPage";
 import { MerchantProfilePage } from "./pages/MerchantProfilePage";
 import { MerchantMenuPage } from "./pages/MerchantMenuPage";
@@ -62,14 +66,19 @@ function App() {
             </MerchantShell>
           }
         >
-          <Route path="/merchant" element={<MerchantNeighborhoodPage />} />
+          <Route path="/merchant" element={<MerchantLandingPage />} />
+          <Route path="/merchant/register" element={<MerchantRegisterPage />} />
           <Route path="/merchant/claim" element={<MerchantClaimPage />} />
-          <Route path="/merchant/:businessId" element={<MerchantOverviewRoute />} />
-          <Route path="/merchant/:businessId/profile" element={<MerchantProfileRoute />} />
-          <Route path="/merchant/:businessId/menu" element={<MerchantMenuRoute />} />
-          <Route path="/merchant/:businessId/offers" element={<MerchantOffersRoute />} />
-          <Route path="/merchant/:businessId/redemptions" element={<MerchantRedemptionsRoute />} />
-          <Route path="/merchant/:businessId/reports" element={<MerchantReportsRoute />} />
+          <Route path="/merchant/claim/:businessId" element={<MerchantClaimConfirmPage />} />
+          <Route path="/merchant/dashboard" element={<MerchantDashboardsPage />} />
+          <Route path="/merchant/:businessId" element={<MerchantBusinessLayout />}>
+            <Route index element={<MerchantOverviewRoute />} />
+            <Route path="profile" element={<MerchantProfileRoute />} />
+            <Route path="menu" element={<MerchantMenuRoute />} />
+            <Route path="offers" element={<MerchantOffersRoute />} />
+            <Route path="redemptions" element={<MerchantRedemptionsRoute />} />
+            <Route path="reports" element={<MerchantReportsRoute />} />
+          </Route>
         </Route>
       </Routes>
     </DeviceFrame>
