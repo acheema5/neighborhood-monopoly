@@ -15,6 +15,7 @@ export function MerchantReportsPage() {
     business ? s.redeemedRewardBusinessIds.includes(business.id) : false,
   );
   const visitLog = useAppStore((s) => s.visitLog);
+  const photo = useAppStore((s) => (business ? s.checkInPhotos[business.id] : undefined));
   const visits = business ? visitLog.filter((v) => v.businessId === business.id) : [];
   const visitCount = visits.length;
 
@@ -50,7 +51,10 @@ export function MerchantReportsPage() {
         <ul className="settings-list settings-list--readonly">
           {[...visits].reverse().map((v) => (
             <li key={v.timestamp}>
-              <span>Resident checked in with a photo</span>
+              <span className="merchant-activity">
+                {photo && <img src={photo} alt="Resident's check-in photo" className="merchant-activity__photo" />}
+                Resident checked in with a photo
+              </span>
               <strong>{timeAgo(v.timestamp)}</strong>
             </li>
           ))}

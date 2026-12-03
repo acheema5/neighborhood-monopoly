@@ -39,9 +39,11 @@ interface AppState {
   catalogOverrides: Record<string, CatalogItem[]>;
   rewardOverrides: Record<string, BusinessReward>;
   pilotFeedback: PilotFeedback;
+  /** The storefront photo taken at each check-in (small JPEG data URLs). */
+  checkInPhotos: Record<string, string>;
 
   setSelectedNeighborhood: (neighborhoodId: string) => void;
-  checkInBusiness: (businessId: string) => void;
+  checkInBusiness: (businessId: string, photo?: string) => void;
   isCollected: (businessId: string) => boolean;
   completeBonusTask: (businessId: string, taskId: string) => void;
   isBonusTaskCompleted: (businessId: string, taskId: string) => boolean;
@@ -85,6 +87,7 @@ function buildInitialState() {
     catalogOverrides: {} as Record<string, CatalogItem[]>,
     rewardOverrides: {} as Record<string, BusinessReward>,
     pilotFeedback: { discoveredNewPlace: null, wouldExploreAgain: null } as PilotFeedback,
+    checkInPhotos: {} as Record<string, string>,
   };
 }
 
@@ -118,7 +121,7 @@ export const useAppStore = create<AppState>()(
 
       setSelectedNeighborhood: (neighborhoodId) => set({ selectedNeighborhoodId: neighborhoodId }),
 
-      checkInBusiness: (businessId) => {
+      checkInBusiness: (businessId, photo) => {
         if (get().collectedBusinessIds.includes(businessId)) return;
 
         const business = businesses.find((b) => b.id === businessId);
@@ -133,7 +136,9 @@ export const useAppStore = create<AppState>()(
         });
         const visitLog = [...get().visitLog, { businessId, timestamp: Date.now() }];
 
-        set({ collectedBusinessIds, pointsBalance, earnedBadgeIds, visitLog });
+        const checkInPhotos = photo ? { ...get().checkInPhotos, [businessId]: photo } : get().checkInPhotos;
+
+        set({ collectedBusinessIds, pointsBalance, earnedBadgeIds, visitLog, checkInPhotos });
       },
 
       isCollected: (businessId) => get().collectedBusinessIds.includes(businessId),

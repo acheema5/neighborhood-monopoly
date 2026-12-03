@@ -4845,3 +4845,246 @@ h1.member-card__name {
   left: 16px;
   right: auto;
 }
+
+/* ---------- Camera check-in ---------- */
+
+.viewfinder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  max-height: calc(var(--app-h) * 0.48);
+  margin-top: var(--space-3);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #111;
+}
+
+.viewfinder__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.viewfinder__video--mirrored {
+  transform: scaleX(-1);
+}
+
+.viewfinder__status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.spinner--light {
+  border-color: rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+}
+
+.viewfinder__frame {
+  position: absolute;
+  inset: 16% 10% 26%;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff, #fff) top left / 26px 3px,
+    linear-gradient(#fff, #fff) top left / 3px 26px,
+    linear-gradient(#fff, #fff) top right / 26px 3px,
+    linear-gradient(#fff, #fff) top right / 3px 26px,
+    linear-gradient(#fff, #fff) bottom left / 26px 3px,
+    linear-gradient(#fff, #fff) bottom left / 3px 26px,
+    linear-gradient(#fff, #fff) bottom right / 26px 3px,
+    linear-gradient(#fff, #fff) bottom right / 3px 26px;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+}
+
+.viewfinder__hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.viewfinder__shutter {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewfinder__shutter span {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 120ms ease;
+}
+
+.viewfinder__shutter:active span {
+  transform: scale(0.86);
+}
+
+.viewfinder__shutter:disabled {
+  opacity: 0.4;
+}
+
+.viewfinder__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: camera-flash 260ms ease-out forwards;
+}
+
+@keyframes camera-flash {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.photo-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  margin-top: 12px;
+}
+
+.photo-options__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.photo-options__button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.photo-options .text-button {
+  flex-basis: 100%;
+  padding-top: 2px;
+}
+
+.photo-drop__empty strong {
+  color: var(--color-text);
+  font-size: 14.5px;
+}
+
+.photo-drop__empty small {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.photo-retake {
+  display: block;
+  margin: 0 auto;
+}
+
+.visit-confirm-modal__error {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--color-danger);
+}
+
+/* Your check-in photo, shown on the business once collected. */
+.visit-photo {
+  position: relative;
+  margin-bottom: var(--space-4);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: #000;
+  animation: rise-in 360ms ease-out both;
+}
+
+.visit-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.visit-photo__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 28px 12px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.visit-photo__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.visit-photo__badge svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+.activity-list__photo {
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.merchant-activity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.merchant-activity__photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}

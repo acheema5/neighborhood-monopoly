@@ -17,6 +17,7 @@ export function ProfilePage() {
   const pointsBalance = useAppStore((s) => s.pointsBalance);
   const earnedBadgeIds = useAppStore((s) => s.earnedBadgeIds);
   const visitLog = useAppStore((s) => s.visitLog);
+  const checkInPhotos = useAppStore((s) => s.checkInPhotos);
   const redeemedRewardBusinessIds = useAppStore((s) => s.redeemedRewardBusinessIds);
   const pilotFeedback = useAppStore((s) => s.pilotFeedback);
   const setPilotFeedback = useAppStore((s) => s.setPilotFeedback);
@@ -138,7 +139,11 @@ export function ProfilePage() {
         <ul className="activity-list">
           {recentVisits.map(({ visit, business }) => (
             <li key={`${business.id}-${visit.timestamp}`} className="activity-list__item">
-              <BusinessLogo business={business} className="activity-list__art" />
+              {checkInPhotos[business.id] ? (
+                <img src={checkInPhotos[business.id]} alt="" className="activity-list__art activity-list__photo" />
+              ) : (
+                <BusinessLogo business={business} className="activity-list__art" />
+              )}
               <span className="activity-list__text">
                 <strong>{business.name}</strong>
                 <small>

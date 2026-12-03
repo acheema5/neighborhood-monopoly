@@ -42,6 +42,10 @@ export function BusinessDetailPage() {
   const reward = useAppStore((s) => (business ? s.getEffectiveReward(business.id) : undefined));
   const checkInBusiness = useAppStore((s) => s.checkInBusiness);
   const logDiscoveryView = useAppStore((s) => s.logDiscoveryView);
+  const checkInPhoto = useAppStore((s) => (business ? s.checkInPhotos[business.id] : undefined));
+  const visitedAt = useAppStore((s) =>
+    business ? s.visitLog.find((v) => v.businessId === business.id)?.timestamp : undefined,
+  );
 
   // The tab bar's quick check-in links here with ?checkin=1 to open the camera step straight away.
   const [showCheckInConfirm, setShowCheckInConfirm] = useState(() => searchParams.get("checkin") === "1" && !isCollected);
@@ -70,9 +74,9 @@ export function BusinessDetailPage() {
 
   const hood = getNeighborhood(business.neighborhoodId);
 
-  function handleConfirmCheckIn() {
+  function handleConfirmCheckIn(photo?: string) {
     const before = useAppStore.getState().earnedBadgeIds;
-    checkInBusiness(business!.id);
+    checkInBusiness(business!.id, photo);
     const after = useAppStore.getState().earnedBadgeIds;
     setShowCheckInConfirm(false);
     navigator.vibrate?.(40);
@@ -161,6 +165,19 @@ export function BusinessDetailPage() {
                 </li>
               )}
             </ul>
+          </div>
+        ) : checkInPhoto ? (
+          <div className="visit-photo">
+            <img src={checkInPhoto} alt={`Your photo at ${business.name}`} />
+            <div className="visit-photo__caption">
+              <span className="visit-photo__badge">
+                <CheckIcon /> Your check-in
+              </span>
+              <span>
+                {visitedAt ? new Date(visitedAt).toLocaleDateString([], { month: "short", day: "numeric" }) : ""} · +
+                {totalCheckInPoints} pts earned
+              </span>
+            </div>
           </div>
         ) : (
           <div className="checkin-module checkin-module--done">
