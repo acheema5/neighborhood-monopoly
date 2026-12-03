@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ChevronRightIcon } from "../components/icons";
+import { ChevronRightIcon, CompassIcon, StorefrontIcon } from "../components/icons";
 import { neighborhoods } from "../data/neighborhoods";
 import { businesses } from "../data/businesses";
 import { StorefrontArt } from "../components/StorefrontArt";
@@ -19,7 +19,7 @@ export function HomePage() {
           ))}
       </div>
       <div className="home-page__card">
-        <span className="home-page__kicker">No. 01 — Local Discovery</span>
+        <span className="home-page__kicker">Local discovery · New York City</span>
         <h1>
           Neighborhood
           <br />
@@ -28,8 +28,10 @@ export function HomePage() {
         <p>Discover local businesses across New York City, collect them as properties, and earn rewards.</p>
 
         <div className="home-page__options">
-          <button type="button" className="home-page__option" onClick={() => navigate("/resident")}>
-            <span className="home-page__option-index">01</span>
+          <button type="button" className="home-page__option home-page__option--primary" onClick={() => navigate("/resident")}>
+            <span className="home-page__option-icon">
+              <CompassIcon />
+            </span>
             <span className="home-page__option-body">
               <strong>I'm a resident</strong>
               <span>Explore {neighborhoods.length} Manhattan neighborhoods and collect properties</span>
@@ -38,7 +40,9 @@ export function HomePage() {
           </button>
 
           <button type="button" className="home-page__option" onClick={() => navigate("/merchant")}>
-            <span className="home-page__option-index">02</span>
+            <span className="home-page__option-icon">
+              <StorefrontIcon />
+            </span>
             <span className="home-page__option-body">
               <strong>I'm a merchant</strong>
               <span>Manage your listing, offers, and redemptions</span>

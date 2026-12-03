@@ -377,36 +377,61 @@ ul {
 .home-page__options {
   display: flex;
   flex-direction: column;
+  gap: 10px;
   margin-bottom: var(--space-5);
 }
 
 .home-page__option {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 14px;
+  width: 100%;
+  padding: 16px 14px 16px 16px;
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: transparent;
-  border-radius: 0;
-  padding: var(--space-4) 2px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   text-align: left;
+  transition: transform 140ms ease, background-color 140ms ease;
 }
 
-.home-page__options .home-page__option:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+.home-page__option:hover {
+  background: rgba(255, 255, 255, 0.11);
 }
 
 .home-page__option:active {
-  background: rgba(255, 255, 255, 0.06);
+  transform: scale(0.98);
 }
 
-.home-page__option-index {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.4);
+.home-page__option--primary {
+  background: #f4ecdc;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.home-page__option--primary:hover {
+  background: #fbf4e6;
+}
+
+.home-page__option-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  width: 22px;
+  background: rgba(124, 196, 156, 0.18);
+  color: #7cc49c;
+}
+
+.home-page__option-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.home-page__option--primary .home-page__option-icon {
+  background: var(--color-accent);
+  color: #fff;
 }
 
 .home-page__option-body {
@@ -418,21 +443,39 @@ ul {
 }
 
 .home-page__option-body strong {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 16.5px;
+  font-weight: 700;
   color: #ffffff;
 }
 
 .home-page__option-body span {
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.home-page__option--primary .home-page__option-body strong {
+  color: var(--color-accent-darker);
+}
+
+.home-page__option--primary .home-page__option-body span {
+  color: #5d6b62;
 }
 
 .home-page__option-arrow {
-  width: 16px;
-  height: 16px;
-  color: rgba(255, 255, 255, 0.4);
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
   flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+.home-page__option--primary .home-page__option-arrow {
+  background: rgba(17, 38, 28, 0.08);
+  color: var(--color-accent-darker);
 }
 
 /* ---------- App shell ---------- */
